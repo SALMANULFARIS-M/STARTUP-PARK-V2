@@ -1,6 +1,6 @@
-Startup Park Website Blueprint
+# Startup Park Website Blueprint
 
-1. Purpose
+## 1. Purpose
 
 Startup Park is a founder-focused startup ecosystem in Bengaluru. The website must communicate that Startup Park is a real, active place where founders, programs, mentors, investors, industry, technology, community and infrastructure come together.
 
@@ -8,29 +8,22 @@ The website is not a generic corporate, SaaS, incubator or coworking template.
 
 Core principle: The website should feel alive, but never busy.
 
-2. Core Positioning
+## 2. Core Positioning
 
 Startup Park is a founder-focused startup ecosystem in Bengaluru that helps ideas move from ideation and validation through building, launch, growth, investment and global connection.
 
 The website should answer quickly:
 
-What is Startup Park?
+- What is Startup Park?
+- Who is it for?
+- What happens there?
+- How does it help founders?
+- What spaces and facilities exist?
+- What is happening now?
+- What is Startup Park building toward?
+- How can I become part of it?
 
-Who is it for?
-
-What happens there?
-
-How does it help founders?
-
-What spaces and facilities exist?
-
-What is happening now?
-
-What is Startup Park building toward?
-
-How can I become part of it?
-
-3. Brand Narrative
+## 3. Brand Narrative
 
 Primary creative idea:
 
@@ -42,45 +35,33 @@ Place → People → Ideas → Support → Growth → Connection → Impact
 
 The visitor should feel that Startup Park is a place where something is happening.
 
-4. Audiences
+## 4. Audiences
 
 Primary:
 
-Founders
-
-Aspiring entrepreneurs
-
-Startups
-
-Startup teams
+- Founders
+- Aspiring entrepreneurs
+- Startups
+- Startup teams
 
 Secondary:
 
-Investors
-
-Mentors
-
-Industry partners
-
-Corporate partners
-
-Talent
-
-Event/community participants
-
-Coworking users
+- Investors
+- Mentors
+- Industry partners
+- Corporate partners
+- Talent
+- Event/community participants
+- Coworking users
 
 Institutional:
 
-Government/ecosystem stakeholders
+- Government/ecosystem stakeholders
+- Universities
+- International ecosystem partners
+- Media
 
-Universities
-
-International ecosystem partners
-
-Media
-
-5. Information Architecture
+## 5. Information Architecture
 
 Primary routes:
 
@@ -138,7 +119,7 @@ Founder, investor, partner and general enquiries
 
 Do not create extra pages unless real content requires them.
 
-6. Navigation
+## 6. Navigation
 
 Keep navigation restrained.
 
@@ -166,7 +147,7 @@ Gallery
 
 Mobile retains the accessible Signal-driven navigation drawer.
 
-7. Homepage Story
+## 7. Homepage Story
 
 01. ARRIVAL
 02. WHAT IS STARTUP PARK?
@@ -177,7 +158,7 @@ Mobile retains the accessible Signal-driven navigation drawer.
 07. IMPACT & VISION
 08. ENTER THE ECOSYSTEM
 
-Hero
+### Hero
 
 Use the real Startup Park drone/building footage as a cinematic introduction.
 
@@ -185,91 +166,61 @@ It should feel integrated into the composition rather than being a generic full-
 
 Use:
 
-controlled crop
-
-subtle scale
-
-atmospheric grade
-
-editorial typography
-
-restrained overlay
-
-poster fallback
+- controlled crop
+- subtle scale
+- atmospheric grade
+- editorial typography
+- restrained overlay
+- poster fallback
 
 Video must be:
 
-muted
+- muted
+- autoplay where allowed
+- playsinline
+- looping
+- non-blocking
+- responsive
+- SSR-safe
 
-autoplay where allowed
-
-playsinline
-
-looping
-
-non-blocking
-
-responsive
-
-SSR-safe
-
-8. Ecosystem
+## 8. Ecosystem
 
 Core ecosystem participants:
 
-Founders
-
-Investors
-
-Mentors
-
-Industry
-
-Partners
-
-Community
-
-Technology
-
-Talent
-
-Women entrepreneurs
-
-Sustainability
-
-Global connections
+- Founders
+- Investors
+- Mentors
+- Industry
+- Partners
+- Community
+- Technology
+- Talent
+- Women entrepreneurs
+- Sustainability
+- Global connections
 
 The final design should communicate relationships, not a collection of unrelated cards.
 
-9. Founder Journey / Programs
+## 9. Founder Journey / Programs
 
 The brochure establishes:
 
-Ideation & Validation
-
-Market Validation
-
-MVP Launch
-
-Branding & Storytelling
-
-Business Model & Monetization
-
-Go-To-Market & Growth
-
-Fundraising & Valuation
-
-Legal, IP & Compliance
-
-Operational Playbooks
-
-Network & Exposure
+- Ideation & Validation
+- Market Validation
+- MVP Launch
+- Branding & Storytelling
+- Business Model & Monetization
+- Go-To-Market & Growth
+- Fundraising & Valuation
+- Legal, IP & Compliance
+- Operational Playbooks
+- Network & Exposure
 
 This should feel like a journey through Startup Park, not a generic services grid.
 
 The page should be called Programs, not Services.
 
-10. Mission
+## 10. Mission
 
 Four mission pillars:
 
@@ -289,7 +240,7 @@ Build Global Connections
 
 Position Karnataka startups on the world stage through international collaboration, events and partnerships.
 
-11. Facilities
+## 11. Facilities
 
 The brochure identifies 20 facilities:
 
@@ -343,7 +294,7 @@ Library & Resource Center
 
 The Facilities page should feel like exploring a real place, not a repetitive 20-card grid.
 
-12. About
+## 12. About
 
 Recommended structure:
 
@@ -356,7 +307,7 @@ Karnataka's Future
 
 The brochure identifies Shafi Shoukath as CEO. Use only approved/public information.
 
-13. Coworking
+## 13. Coworking
 
 Position coworking as part of the ecosystem.
 
@@ -380,51 +331,39 @@ Visit/enquiry path
 
 Do not make it look like a generic commercial coworking website.
 
-14. Events & Updates
+## 14. Events & Updates
 
 The website must have a living layer.
 
 Potential content:
 
-Events
-
-Workshops
-
-Programs
-
-Announcements
-
-Community activity
-
-Startup stories
-
-Important updates
+- Events
+- Workshops
+- Programs
+- Announcements
+- Community activity
+- Startup stories
+- Important updates
 
 The homepage should show a small latest-updates preview.
 
 Start with local typed data. Keep the UI ready for future API/CMS integration.
 
-15. Gallery
+## 15. Gallery
 
 Suggested categories:
 
-The Park
-
-Events
-
-Founders
-
-Community
-
-Programs
-
-Workspaces
-
-Moments
+- The Park
+- Events
+- Founders
+- Community
+- Programs
+- Workspaces
+- Moments
 
 Use real photography wherever possible.
 
-16. Content Architecture
+## 16. Content Architecture
 
 Separate content from presentation:
 
@@ -441,7 +380,7 @@ Use typed models only where useful.
 
 Important: current impact and future goals must be separate content concepts.
 
-17. Claims Verification
+## 17. Claims Verification
 
 The brochure contains different numerical claims that may represent current impact, future targets, or different dates.
 
@@ -467,27 +406,19 @@ other impact figures
 
 Never present a future target as an achieved result.
 
-18. Visual Direction
+## 18. Visual Direction
 
 The website should feel:
 
-Premium
-
-Minimal
-
-Spacious
-
-Editorial
-
-Confident
-
-Technology-focused
-
-Human
-
-Architectural
-
-Refined
+- Premium
+- Minimal
+- Spacious
+- Editorial
+- Confident
+- Technology-focused
+- Human
+- Architectural
+- Refined
 
 Avoid:
 
@@ -509,7 +440,7 @@ decorative clutter
 
 huge text walls
 
-19. Brand Colors
+## 19. Brand Colors
 
 Primary: #2A8E9E
 Light: #E9F3F4
@@ -519,7 +450,7 @@ Accent: #78D6E3
 
 The brochure has brighter yellow/coral/pink/green accents. These may inspire small accents but must not turn the website into a multicolor UI.
 
-20. Texture
+## 20. Texture
 
 Use subtle:
 
@@ -535,23 +466,18 @@ controlled noise
 
 Texture should be quiet and support hierarchy.
 
-21. Animation
+## 21. Animation
 
 Animation communicates hierarchy and interaction.
 
 Prefer:
 
-opacity
-
-transform
-
-subtle scale
-
-hover/focus movement
-
-lightweight reveals
-
-restrained cinematic transitions
+- opacity
+- transform
+- subtle scale
+- hover/focus movement
+- lightweight reveals
+- restrained cinematic transitions
 
 Avoid:
 
@@ -569,7 +495,7 @@ heavy animation libraries
 
 Respect prefers-reduced-motion.
 
-22. Mobile
+## 22. Mobile
 
 Mobile is a first-class composition.
 
@@ -589,31 +515,22 @@ No hover-dependent meaning
 
 Accessible mobile navigation
 
-23. Performance
+## 23. Performance
 
 Priorities:
 
-SSR meaningful content
+- SSR meaningful content
+- Optimized hero media
+- Modern image formats
+- Lazy non-critical images
+- No unnecessary JavaScript
+- No unnecessary dependencies
+- Transform/opacity animation
+- Avoid layout shifts
+- Responsive media
+- Test on mid-range mobile devices
 
-Optimized hero media
-
-Modern image formats
-
-Lazy non-critical images
-
-No unnecessary JavaScript
-
-No unnecessary dependencies
-
-Transform/opacity animation
-
-Avoid layout shifts
-
-Responsive media
-
-Test on mid-range mobile devices
-
-24. SEO
+## 24. SEO
 
 Every public page should have:
 
@@ -639,7 +556,7 @@ sitemap
 
 robots.txt
 
-25. Development Phases
+## 25. Development Phases
 
 Phase 1 — Architecture
 
@@ -685,7 +602,7 @@ Phase 11 — Production Polish
 
 Performance, mobile, SSR, accessibility, SEO, video and image optimization.
 
-26. Definition of Success
+## 26. Definition of Success
 
 A new visitor should understand quickly:
 
@@ -699,7 +616,7 @@ What happens: Ideas are validated, ventures are built, people connect, programs 
 
 What next: Explore, work, attend, partner, connect or visit.
 
-27. Final Creative Rule
+## 27. Final Creative Rule
 
 Do not try to impress users with the number of effects.
 
