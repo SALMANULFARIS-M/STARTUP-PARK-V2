@@ -1,24 +1,20 @@
-Startup Park Application Architecture
+# Startup Park Application Architecture
 
-Goal
+## Goal
 
 Keep the Angular application simple, flexible and maintainable for a premium public information website.
 
 Technology:
 
-Angular 22
-
-Angular SSR
-
-Standalone Components
-
-Angular Signals
-
-Tailwind CSS v4
+- Angular 22
+- Angular SSR
+- Standalone Components
+- Angular Signals
+- Tailwind CSS v4
 
 Do not over-engineer.
 
-Target Structure
+## Target Structure
 
 src/app/
 ├── components/
@@ -74,21 +70,19 @@ src/app/
 ├── app.routes.ts
 └── app.routes.server.ts
 
-Important
+## Important
 
 Do not create every proposed folder immediately.
 
 Create a folder/component only when:
 
-it has a real use;
-
-the implementation needs it;
-
-reuse justifies it.
+- it has a real use;
+- the implementation needs it;
+- reuse justifies it.
 
 Avoid architecture for architecture's sake.
 
-Route Map
+## Route Map
 
 /
 ├── /about
@@ -110,9 +104,9 @@ Future dynamic routes are allowed only when needed:
 
 Do not build dynamic detail routes prematurely.
 
-Current-to-Target Migration
+## Current-to-Target Migration
 
-Current:
+### Current:
 
 pages/
 ├── about/
@@ -122,7 +116,7 @@ pages/
 ├── home/
 └── services/
 
-Target:
+### Target:
 
 pages/
 ├── about/
@@ -139,36 +133,33 @@ The existing services concept should become programs.
 
 Preserve useful existing implementation rather than deleting and rebuilding blindly.
 
-Component Rules
+## Component Rules
 
-Global components
+### Global components
 
 components/header/
 components/footer/
 
 These remain application-shell components.
 
-UI primitives
+### UI primitives
 
 Only create reusable primitives when there is actual reuse:
 
 components/ui/
 
-Sections
+### Sections
 
 A section should become a reusable component when:
 
-it is used more than once;
-
-it contains meaningful logic;
-
-it represents a stable visual pattern;
-
-extraction makes maintenance easier.
+- it is used more than once;
+- it contains meaningful logic;
+- it represents a stable visual pattern;
+- extraction makes maintenance easier.
 
 Do not turn every homepage section into a component automatically.
 
-Data Rules
+## Data Rules
 
 Keep content separate from templates:
 
@@ -185,96 +176,79 @@ This makes future CMS/API integration possible without redesigning the UI.
 
 Major claims should have one authoritative source.
 
-Models
+## Models
 
 Use types/models only where they provide consistency.
 
-Potential:
+### Potential:
 
-Event
-Facility
-GalleryItem
-Program
+- Event
+- Facility
+- GalleryItem
+- Program
 
 Do not create interfaces for trivial one-off objects.
 
-Services
+## Services
 
 Do not create services for static content.
 
 Services are appropriate later for:
 
-API calls
-
-event retrieval
-
-contact submission
-
-analytics abstractions
-
-remote media/content
+- API calls
+- event retrieval
+- contact submission
+- analytics abstractions
+- remote media/content
 
 Do not introduce global state management.
 
-State
+## State
 
 Use Angular Signals for local UI state:
 
-mobile navigation
-
-selected gallery category
-
-selected ecosystem item
-
-local toggles
+- mobile navigation
+- selected gallery category
+- selected ecosystem item
+- local toggles
 
 Do not introduce RxJS or a state library unless a real requirement appears.
 
-SSR Rules
+## SSR Rules
 
 All important public content must render on the server.
 
 Avoid unguarded:
 
-window
-
-document
-
-browser-only APIs
+- window
+- document
+- browser-only APIs
 
 Important SEO content must not depend on client-only initialization.
 
-Animation Rules
+## Animation Rules
 
 No animation library is required.
 
 Prefer:
 
-CSS transitions
-
-CSS animations
-
-transform
-
-opacity
-
-IntersectionObserver where necessary
+- CSS transitions
+- CSS animations
+- transform
+- opacity
+- IntersectionObserver where necessary
 
 Avoid:
 
-particle engines
-
-continuous requestAnimationFrame loops
-
-heavy parallax
-
-unnecessary scroll listeners
-
-animation libraries without a clear requirement
+- particle engines
+- continuous requestAnimationFrame loops
+- heavy parallax
+- unnecessary scroll listeners
+- animation libraries without a clear requirement
 
 All animation must support reduced motion.
 
-Media Rules
+## Media Rules
 
 Future optimized structure:
 
@@ -291,85 +265,61 @@ The original drone footage should be optimized before production use.
 
 Do not duplicate large media unnecessarily.
 
-SEO Rules
+## SEO Rules
 
 Each route should eventually provide:
 
-title
+- title
+- description
+- semantic headings
+- descriptive links
+- image alt text
+- SSR content
 
-description
+### Later:
 
-semantic headings
+- Open Graph
+- structured data
+- sitemap
+- robots
 
-descriptive links
-
-image alt text
-
-SSR content
-
-Later:
-
-Open Graph
-
-structured data
-
-sitemap
-
-robots
-
-Accessibility Rules
+## Accessibility Rules
 
 Every component must support:
 
-semantic HTML
-
-keyboard navigation
-
-visible focus
-
-accessible names
-
-correct headings
-
-sufficient contrast
-
-reduced motion
-
-touch-friendly targets
+- semantic HTML
+- keyboard navigation
+- visible focus
+- accessible names
+- correct headings
+- sufficient contrast
+- reduced motion
+- touch-friendly targets
 
 Hover must never be the only way to access essential information.
 
-Performance Rules
+## Performance Rules
 
 Priority order:
 
-SSR
+- SSR
+- small initial JavaScript
+- optimized hero media
+- lazy non-critical imagery
+- no unnecessary dependencies
+- transform/opacity animation
+- minimal runtime work
+- no layout shifts
+- responsive media
+- real-device testing
 
-small initial JavaScript
+## Future API/CMS Compatibility
 
-optimized hero media
-
-lazy non-critical imagery
-
-no unnecessary dependencies
-
-transform/opacity animation
-
-minimal runtime work
-
-no layout shifts
-
-responsive media
-
-real-device testing
-
-Future API/CMS Compatibility
-
-Initial content:
+### Initial content:
 
 Typed local data
 
-Future:
+### Future:
 
 API / CMS
     ↓
@@ -381,9 +331,9 @@ Existing page/section components
 
 Do not couple components directly to a future backend.
 
-Git
+## Git
 
-Recommended branches:
+### Recommended branches:
 
 main
 └── develop
@@ -402,52 +352,34 @@ Keep commits focused.
 
 Do not mix architecture, visual redesign and unrelated fixes.
 
-Implementation Order
+## Implementation Order
 
-Architecture and routes
+- Architecture and routes
+- Data/content foundation
+- Global design system
+- Header/footer
+- Homepage
+- About
+- Ecosystem
+- Programs
+- Coworking + Facilities
+- Events
+- Gallery
+- Contact
+- Performance/SEO/accessibility polish
 
-Data/content foundation
-
-Global design system
-
-Header/footer
-
-Homepage
-
-About
-
-Ecosystem
-
-Programs
-
-Coworking + Facilities
-
-Events
-
-Gallery
-
-Contact
-
-Performance/SEO/accessibility polish
-
-Architecture Principle
+## Architecture Principle
 
 This is a public website, not an enterprise application.
 
 The architecture exists to keep the project:
 
-understandable
-
-fast
-
-reusable
-
-SSR-friendly
-
-SEO-friendly
-
-easy to update
-
-ready for future API/CMS integration
+- understandable
+- fast
+- reusable
+- SSR-friendly
+- SEO-friendly
+- easy to update
+- ready for future API/CMS integration
 
 Do not over-engineer.
