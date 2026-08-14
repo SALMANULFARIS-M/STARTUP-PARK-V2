@@ -10,13 +10,13 @@ Read PROJECT_CONTEXT.md before major work.
 
 Prefer small, high-quality changes that keep the website:
 
--Fast
--Elegant
--Accessible
--SEO-friendly
--Maintainable
--SSR-compatible
--Flexible for future content/API integration
+- Fast
+- Elegant
+- Accessible
+- SEO-friendly
+- Maintainable
+- SSR-compatible
+- Flexible for future content/API integration
 
 Do not unnecessarily rewrite working code.
 
@@ -24,24 +24,24 @@ Do not redesign multiple unrelated areas in one change.
 
 ## Stack
 
--Angular 22.0.6
--Angular SSR 22.0.6
--Standalone Components
--Angular Signals
--Tailwind CSS v4
--Node.js 24.18.0
--npm 11.16.0
--TypeScript 6.0.3
+- Angular 22.0.6
+- Angular SSR 22.0.6
+- Standalone Components
+- Angular Signals
+- Tailwind CSS v4
+- Node.js 24.18.0
+- npm 11.16.0
+- TypeScript 6.0.3
 
 Avoid unless clearly justified:
 
--Bootstrap
--Angular Material
--jQuery
--Heavy UI libraries
--State-management libraries
--Unnecessary animation libraries
--Unnecessary dependencies
+- Bootstrap
+- Angular Material
+- jQuery
+- Heavy UI libraries
+- State-management libraries
+- Unnecessary animation libraries
+- Unnecessary dependencies
 
 Use semantic HTML and accessible markup.
 
@@ -109,10 +109,10 @@ Use Angular Signals for local UI state.
 
 Good examples:
 
--Mobile navigation
--Gallery filter
--Local UI selection
--Accordion state
+- Mobile navigation
+- Gallery filter
+- Local UI selection
+- Accordion state
 
 Do not introduce RxJS or global state management unless the existing application genuinely requires it.
 
@@ -154,10 +154,10 @@ Do not couple UI components directly to a future backend.
 
 Create reusable components only when:
 
--the component is reused;
--the pattern is stable;
--extraction materially improves maintainability;
--the component has meaningful logic.
+- the component is reused;
+- the pattern is stable;
+- extraction materially improves maintainability;
+- the component has meaningful logic.
 
 Do not turn every section into a component automatically.
 
@@ -173,41 +173,41 @@ Prefer Tailwind utilities for normal styling.
 
 Startup Park should feel:
 
--Premium
--Minimal
--Elegant
--Spacious
--Editorial
--Architectural
--Human
--Technology-focused
--Confident
--Visually refined
+- Premium
+- Minimal
+- Elegant
+- Spacious
+- Editorial
+- Architectural
+- Human
+- Technology-focused
+- Confident
+- Visually refined
 
 Prioritize:
 
--Typography
--Whitespace
--Layout
--Visual hierarchy
--Texture
--Real imagery
--Controlled color
--Storytelling
--Subtle depth
+- Typography
+- Whitespace
+- Layout
+- Visual hierarchy
+- Texture
+- Real imagery
+- Controlled color
+- Storytelling
+- Subtle depth
 
 Avoid:
 
--Generic corporate layouts
--Generic SaaS templates
--Excessive cards
--Excessive gradients
--Excessive glassmorphism
--Rainbow colors
--Excessive rounded containers
--Decorative clutter
--Huge text walls
--Unnecessary visual effects
+- Generic corporate layouts
+- Generic SaaS templates
+- Excessive cards
+- Excessive gradients
+- Excessive glassmorphism
+- Rainbow colors
+- Excessive rounded containers
+- Decorative clutter
+- Huge text walls
+- Unnecessary visual effects
 
 Every section must have a clear purpose.
 
@@ -243,14 +243,14 @@ Prefer:
 
 Avoid:
 
--Heavy particle systems
--Continuous decorative animations
--Excessive parallax
--Animation on every element
--Layout-shifting animation
--Continuous requestAnimationFrame loops
--Unnecessary scroll listeners
--Heavy animation libraries
+- Heavy particle systems
+- Continuous decorative animations
+- Excessive parallax
+- Animation on every element
+- Layout-shifting animation
+- Continuous requestAnimationFrame loops
+- Unnecessary scroll listeners
+- Heavy animation libraries
 
 Prefer CSS transitions/animations.
 
@@ -268,15 +268,15 @@ Do not simply place a large unoptimized video as a background.
 
 Requirements:
 
--muted
--autoplay where allowed
--playsinline
--looping
--responsive
--poster fallback
--optimized media
--non-blocking
--mobile-safe
+- muted
+- autoplay where allowed
+- playsinline
+- looping
+- responsive
+- poster fallback
+- optimized media
+- non-blocking
+- mobile-safe
 
 If the video is too large, recommend optimization rather than ignoring performance.
 
@@ -284,16 +284,16 @@ If the video is too large, recommend optimization rather than ignoring performan
 
 Performance is a first-class requirement.
 
--Preserve SSR
--Avoid unnecessary JavaScript
--Avoid unnecessary dependencies
--Optimize images/video
--Lazy-load non-critical images
--Avoid layout shifts
--Prefer transform/opacity animations
--Keep initial bundle reasonable
--Test mobile
--Do not trade meaningful performance for decorative effects
+- Preserve SSR
+- Avoid unnecessary JavaScript
+- Avoid unnecessary dependencies
+- Optimize images/video
+- Lazy-load non-critical images
+- Avoid layout shifts
+- Prefer transform/opacity animations
+- Keep initial bundle reasonable
+- Test mobile
+- Do not trade meaningful performance for decorative effects
 
 ## SSR
 
@@ -301,10 +301,10 @@ All important public content should render correctly through SSR.
 
 Avoid unguarded browser-only APIs such as:
 
-window
-document
-localStorage
-IntersectionObserver
+- window
+- document
+- localStorage
+- IntersectionObserver
 
 When browser APIs are genuinely required, guard them appropriately.
 
@@ -314,23 +314,15 @@ Do not make SEO-critical content depend on client-only execution.
 
 Every implementation should consider:
 
-Semantic HTML
-
-Correct heading hierarchy
-
-Keyboard navigation
-
-Visible focus states
-
-Accessible names
-
-Sufficient contrast
-
-Touch-friendly controls
-
-Reduced motion
-
-Descriptive image alt text
+- Semantic HTML
+- Correct heading hierarchy
+- Keyboard navigation
+- Visible focus states
+- Accessible names
+- Sufficient contrast
+- Touch-friendly controls
+- Reduced motion
+- Descriptive image alt text
 
 Never make essential information dependent only on hover.
 

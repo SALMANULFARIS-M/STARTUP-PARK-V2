@@ -535,6 +535,18 @@ Test mobile performance
 
 Do not sacrifice performance for decorative effects
 
+Accessibility
+
+- Semantic HTML
+- Correct heading hierarchy
+- Keyboard navigation
+- Visible focus states
+- Accessible names
+- Sufficient contrast
+- Touch-friendly controls
+- Reduced motion
+- Descriptive image alt text
+
 SEO
 
 All public pages should eventually have:
