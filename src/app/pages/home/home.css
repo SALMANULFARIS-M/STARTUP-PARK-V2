@@ -1,0 +1,99 @@
+/* Cinematic hero — video grade & atmosphere */
+.hero-video-layer {
+  filter: saturate(0.75) contrast(1.08) brightness(0.72);
+  transform: scale(1.04);
+}
+
+.hero-grade {
+  background:
+    linear-gradient(
+      165deg,
+      rgba(24, 13, 57, 0.92) 0%,
+      rgba(24, 13, 57, 0.55) 38%,
+      rgba(42, 142, 158, 0.28) 100%
+    ),
+    linear-gradient(to top, rgba(24, 13, 57, 0.95) 0%, transparent 42%);
+}
+
+.hero-vignette {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 35%,
+    rgba(24, 13, 57, 0.55) 100%
+  );
+}
+
+.hero-grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-letterbox-top,
+.hero-letterbox-bottom {
+  background: linear-gradient(to bottom, #180d39, transparent);
+}
+
+.hero-letterbox-bottom {
+  background: linear-gradient(to top, #180d39, transparent);
+}
+
+/* Scroll cue */
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scaleY(1.15);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-pulse 2.2s ease-in-out infinite;
+}
+
+/* Live badge pulse */
+@keyframes live-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(120, 214, 227, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(120, 214, 227, 0);
+  }
+}
+
+.film-badge {
+  animation: live-glow 3s ease-in-out infinite;
+}
+
+/* Pillar hover */
+.pillar-card {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-layer {
+    transform: none;
+  }
+
+  .scroll-cue-line,
+  .film-badge {
+    animation: none;
+  }
+
+  .pillar-card:hover {
+    transform: none;
+  }
+}

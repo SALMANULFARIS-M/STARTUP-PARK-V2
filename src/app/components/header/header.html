@@ -1,0 +1,262 @@
+<!-- Fixed Navigation Pill (desktop) -->
+
+<div class="fixed top-4 left-1/2 z-60 hidden -translate-x-1/2 md:block">
+
+  <div
+
+    class="inline-flex items-center gap-1 rounded-full border border-[#304e9a] bg-black/90 p-1 backdrop-blur-xl">
+
+    @for (item of navItems(); track item.label) {
+
+      <a
+
+        [routerLink]="item.path"
+
+        class="rounded-full px-4 py-2 text-sm text-white transition hover:bg-white/10">
+
+        {{ item.label }}
+
+      </a>
+
+    }
+
+  </div>
+
+</div>
+
+
+
+<!-- Header -->
+
+<header class="absolute inset-x-0 top-0 z-50">
+
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
+    <nav class="flex h-20 items-center justify-between" aria-label="Primary">
+
+      <a
+
+        routerLink="/"
+
+        class="inline-flex shrink-0 items-center"
+
+        aria-label="Startup Park home">
+
+        <img src="/logo-white.png" alt="" class="block h-10 w-auto sm:h-11 lg:h-12" />
+
+      </a>
+
+
+
+      <!-- Desktop CTA -->
+
+      <a
+
+        routerLink="/contact"
+
+        class="hidden shrink-0 items-center justify-center rounded-full border-2 border-white px-5 py-2.5 text-sm font-bold leading-none text-white transition hover:bg-white hover:text-[#12181F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:inline-flex">
+
+        Get in touch
+
+      </a>
+
+
+
+      <!-- Mobile index trigger -->
+
+      <button
+
+        type="button"
+
+        class="mobile-index-trigger group inline-flex shrink-0 items-center gap-3 md:hidden"
+
+        [attr.aria-expanded]="menuOpen()"
+
+        aria-controls="mobile-index-panel"
+
+        (click)="toggleMenu()">
+
+        <span class="text-[0.65rem] font-medium tracking-[0.24em] text-white/80 uppercase">
+
+          Index
+
+        </span>
+
+        <span
+
+          class="relative flex h-9 w-9 items-center justify-center border border-white/30 transition group-hover:border-white/60"
+
+          aria-hidden="true">
+
+          <span
+
+            class="mobile-index-line mobile-index-line-top absolute h-px w-4 bg-white transition-transform"
+
+            [class.is-open]="menuOpen()"></span>
+
+          <span
+
+            class="mobile-index-line mobile-index-line-bottom absolute h-px w-2.5 bg-white transition-transform"
+
+            [class.is-open]="menuOpen()"></span>
+
+        </span>
+
+        <span class="sr-only">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+
+<!-- Mobile editorial index panel -->
+
+<div class="mobile-index-root md:hidden" [class.is-open]="menuOpen()">
+
+  <button
+
+    type="button"
+
+    class="mobile-index-backdrop fixed inset-0 z-65 bg-[#12181F]/70 backdrop-blur-sm"
+
+    aria-label="Close menu"
+
+    (click)="closeMenu()"></button>
+
+
+
+  <aside
+
+    id="mobile-index-panel"
+
+    class="mobile-index-panel fixed inset-y-0 right-0 z-70 flex w-[min(100vw,22rem)] flex-col bg-[#12181F] text-[#F6F3EC] shadow-[-1rem_0_3rem_rgba(0,0,0,0.35)]"
+
+    [attr.aria-hidden]="!menuOpen()"
+
+    role="dialog"
+
+    aria-modal="true"
+
+    aria-label="Site index">
+
+    <div
+
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(201,169,104,0.12),transparent_55%)]"></div>
+
+
+
+    <div class="relative flex items-start justify-between border-b border-white/10 px-6 py-6">
+
+      <div>
+
+        <p class="text-[0.65rem] font-medium tracking-[0.24em] text-[#C9A968] uppercase">
+
+          Table of contents
+
+        </p>
+
+        <p class="mt-2 font-['Fraunces'] text-xl italic text-white/90">Startup Park</p>
+
+      </div>
+
+      <button
+
+        type="button"
+
+        class="inline-flex items-center gap-2 text-[0.65rem] font-medium tracking-[0.2em] text-[#8B92A0] uppercase transition hover:text-white"
+
+        (click)="closeMenu()">
+
+        Close
+
+        <span aria-hidden="true" class="text-base leading-none">×</span>
+
+      </button>
+
+    </div>
+
+
+
+    <nav class="relative flex-1 overflow-y-auto px-6 py-4" aria-label="Mobile">
+
+      <ol class="divide-y divide-white/10">
+
+        @for (item of mobileNavItems(); track item.path) {
+
+          <li>
+
+            <a
+
+              [routerLink]="item.path"
+
+              class="group flex items-baseline justify-between gap-4 py-5 transition hover:pl-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A968]"
+
+              (click)="closeMenu()">
+
+              <span class="flex items-baseline gap-4">
+
+                <span class="font-['Fraunces'] text-lg italic text-[#C9A968]">{{
+
+                  item.number
+
+                }}</span>
+
+                <span class="text-lg font-medium tracking-tight">{{ item.label }}</span>
+
+              </span>
+
+              <span
+
+                aria-hidden="true"
+
+                class="text-sm text-[#8B92A0] transition-transform group-hover:translate-x-1 group-hover:text-[#C9A968]">
+
+                →
+
+              </span>
+
+            </a>
+
+          </li>
+
+        }
+
+      </ol>
+
+    </nav>
+
+
+
+    <div class="relative border-t border-white/10 px-6 py-6">
+
+      <p class="text-[0.65rem] font-medium tracking-[0.2em] text-[#8B92A0] uppercase">
+
+        Next step
+
+      </p>
+
+      <a
+
+        routerLink="/contact"
+
+        class="mt-3 inline-flex items-center gap-2 text-base font-medium text-[#CBD0D8] transition hover:text-[#C9A968] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A968]"
+
+        (click)="closeMenu()">
+
+        Get in touch
+
+        <span aria-hidden="true">→</span>
+
+      </a>
+
+    </div>
+
+  </aside>
+
+</div>
+

@@ -1,0 +1,51 @@
+.mobile-index-root {
+  pointer-events: none;
+}
+
+.mobile-index-root.is-open {
+  pointer-events: auto;
+}
+
+.mobile-index-backdrop {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.mobile-index-root.is-open .mobile-index-backdrop {
+  opacity: 1;
+}
+
+.mobile-index-panel {
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-index-root.is-open .mobile-index-panel {
+  transform: translateX(0);
+}
+
+.mobile-index-line-top {
+  transform: translateY(-3px);
+}
+
+.mobile-index-line-bottom {
+  transform: translateY(3px);
+}
+
+.mobile-index-line-top.is-open {
+  transform: translateY(0) rotate(45deg);
+  width: 1rem;
+}
+
+.mobile-index-line-bottom.is-open {
+  transform: translateY(0) rotate(-45deg);
+  width: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-index-backdrop,
+  .mobile-index-panel,
+  .mobile-index-line {
+    transition: none;
+  }
+}

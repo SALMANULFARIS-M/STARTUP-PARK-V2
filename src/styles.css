@@ -1,3 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-sp-primary: #2a8e9e;
+  --color-sp-primary-dark: #1f6b78;
+  --color-sp-light: #e9f3f4;
+  --color-sp-deep: #180d39;
+  --color-sp-neutral: #1d1e20;
+  --color-sp-accent: #78d6e3;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sp-deep);
+  color: var(--color-sp-neutral);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

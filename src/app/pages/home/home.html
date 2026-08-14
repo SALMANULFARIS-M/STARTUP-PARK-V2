@@ -1,1 +1,260 @@
-<p>home works!</p>
+<main class="bg-sp-deep text-white">
+  <!-- Cinematic stage — video stays pinned while content scrolls over -->
+  <section class="hero-stage sticky top-0 z-0 h-svh overflow-hidden" aria-label="Introduction">
+    <video
+      class="hero-video-layer pointer-events-none absolute inset-0 h-full w-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="/building.png"
+      aria-hidden="true">
+      <source src="/cover.MOV" type="video/mp4" />
+    </video>
+
+    <div class="hero-grade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-grain pointer-events-none absolute inset-0 mix-blend-overlay" aria-hidden="true"></div>
+
+    <!-- Letterbox — cinema framing on large screens -->
+    <div
+      class="hero-letterbox-top pointer-events-none absolute inset-x-0 top-0 hidden h-16 lg:block"
+      aria-hidden="true"></div>
+    <div
+      class="hero-letterbox-bottom pointer-events-none absolute inset-x-0 bottom-0 hidden h-20 lg:block"
+      aria-hidden="true"></div>
+
+    <!-- Film badge -->
+    <div
+      class="film-badge absolute top-24 right-6 z-10 flex items-center gap-2.5 border border-sp-accent/30 bg-sp-deep/50 px-3 py-2 backdrop-blur-md lg:top-28 lg:right-8">
+      <span class="relative flex h-2 w-2">
+        <span
+          class="motion-safe:absolute motion-safe:inline-flex motion-safe:h-full motion-safe:w-full motion-safe:animate-ping motion-safe:rounded-full motion-safe:bg-sp-accent/70"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-sp-accent"></span>
+      </span>
+      <span class="text-[0.65rem] font-medium tracking-[0.18em] text-sp-light/90 uppercase">
+        Campus preview
+      </span>
+    </div>
+
+    <!-- Hero copy -->
+    <div
+      class="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 pt-28 lg:px-8 lg:pb-24">
+      <p class="text-[0.65rem] font-semibold tracking-[0.28em] text-sp-accent uppercase">
+        Innovate · Accelerate · Succeed
+      </p>
+
+      <h1
+        class="font-display mt-5 max-w-4xl text-5xl leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]">
+        Where founders
+        <span class="text-sp-accent italic">feel</span>
+        the future taking shape.
+      </h1>
+
+      <p class="mt-6 max-w-lg text-base leading-7 text-sp-light/75 sm:text-lg">
+        Step inside Startup Park — a living ecosystem of space, programs and people built for
+        builders who want more than a desk and a Wi‑Fi password.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a
+          routerLink="/coworking"
+          class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+          Explore the park
+        </a>
+        <a
+          routerLink="/about"
+          class="group inline-flex items-center gap-2 text-sm font-medium text-sp-light/80 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+          Our story
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+
+      <!-- Scroll cue -->
+      <a
+        href="#discover"
+        class="motion-safe:animate-bounce mt-14 inline-flex w-fit flex-col items-center gap-2 text-[0.6rem] font-medium tracking-[0.22em] text-sp-light/50 uppercase transition hover:text-sp-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+        <span>Scroll to enter</span>
+        <span class="scroll-cue-line block h-8 w-px origin-top bg-sp-accent/60"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Content layer scrolls over the cinematic stage -->
+  <div id="discover" class="relative z-10">
+    <!-- Impact -->
+    <section
+      class="rounded-t-3xl bg-sp-light px-6 py-20 text-sp-neutral lg:rounded-t-[2.5rem] lg:px-8 lg:py-28"
+      aria-labelledby="impact-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
+          <div>
+            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
+              Impact at a glance
+            </p>
+            <h2
+              id="impact-heading"
+              class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl lg:text-5xl">
+              Real numbers from a real ecosystem.
+            </h2>
+          </div>
+          <p class="max-w-md text-base leading-7 text-sp-neutral/70">
+            From first desk to first round — Startup Park is designed to compound founder progress
+            across space, programs and community.
+          </p>
+        </div>
+
+        <dl class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-sp-primary/15 bg-sp-primary/10 sm:grid-cols-3">
+          @for (stat of stats(); track stat.label) {
+            <div class="bg-sp-light px-8 py-10">
+              <dt class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+                {{ stat.label }}
+              </dt>
+              <dd class="font-display mt-3 text-4xl tracking-tight text-sp-deep sm:text-5xl">
+                {{ stat.value }}
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="pillars-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
+            Three ways in
+          </p>
+          <h2
+            id="pillars-heading"
+            class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+            Everything a founder needs — under one roof.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          @for (pillar of pillars(); track pillar.number) {
+            <article
+              class="pillar-card group flex flex-col justify-between border border-sp-primary/12 bg-sp-light/40 p-8 lg:min-h-80">
+              <div>
+                <p class="font-display text-2xl text-sp-primary/80">{{ pillar.number }}</p>
+                <h3 class="mt-6 text-xl font-semibold tracking-tight text-sp-deep">
+                  {{ pillar.title }}
+                </h3>
+                <p class="mt-4 text-sm leading-7 text-sp-neutral/70">
+                  {{ pillar.description }}
+                </p>
+              </div>
+              <a
+                [routerLink]="pillar.link"
+                class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary transition group-hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+                {{ pillar.linkLabel }}
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Immersive moment strip -->
+    <section
+      class="relative overflow-hidden bg-sp-deep px-6 py-20 lg:px-8 lg:py-28"
+      aria-labelledby="moments-heading">
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(42,142,158,0.18),transparent_50%),radial-gradient(circle_at_80%_20%,rgba(120,214,227,0.12),transparent_45%)]"
+        aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">
+              Inside the park
+            </p>
+            <h2
+              id="moments-heading"
+              class="font-display mt-4 text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Spaces that change how work
+              <span class="text-sp-accent italic">feels</span>.
+            </h2>
+            <blockquote class="mt-10 border-l-2 border-sp-primary pl-6 text-lg leading-8 text-sp-light/80">
+              "The best opportunities rarely announce themselves — they arrive through people,
+              rooms and the right moment."
+            </blockquote>
+            <a
+              routerLink="/contact"
+              class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-sp-accent transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+              Book a walkthrough
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <ul class="space-y-4">
+            @for (moment of moments(); track moment.label) {
+              <li
+                class="border border-white/10 bg-white/5 px-6 py-5 backdrop-blur-sm transition hover:border-sp-primary/40 hover:bg-white/8">
+                <p class="font-semibold text-white">{{ moment.label }}</p>
+                <p class="mt-1 text-sm leading-6 text-sp-light/60">{{ moment.detail }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual break — building still, teaser for drone footage -->
+    <section class="relative h-[28rem] overflow-hidden lg:h-[36rem]" aria-label="Campus preview">
+      <img
+        src="/building.png"
+        alt="Startup Park campus building exterior"
+        class="h-full w-full object-cover brightness-75 saturate-50"
+        loading="lazy" />
+      <div
+        class="absolute inset-0 bg-linear-to-r from-sp-deep via-sp-deep/60 to-transparent"
+        aria-hidden="true"></div>
+      <div class="absolute inset-0 flex items-center px-6 lg:px-8">
+        <div class="mx-auto w-full max-w-7xl">
+          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">
+            Coming soon
+          </p>
+          <p class="font-display mt-3 max-w-md text-3xl leading-tight text-white sm:text-4xl">
+            Aerial campus film — shot from above, experienced up close.
+          </p>
+          <p class="mt-4 max-w-sm text-sm leading-6 text-sp-light/65">
+            Your inauguration footage plays here today. When the drone film is ready, it drops
+            straight into the hero — same immersive frame, new perspective.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="bg-sp-primary px-6 py-20 text-center lg:px-8 lg:py-28">
+      <div class="mx-auto max-w-2xl">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-light/80 uppercase">
+          Ready when you are
+        </p>
+        <h2 class="font-display mt-4 text-4xl leading-tight tracking-tight text-white sm:text-5xl">
+          Your next chapter starts here.
+        </h2>
+        <p class="mx-auto mt-5 max-w-lg text-base leading-7 text-sp-light/85">
+          Whether you need a desk, a mentor or an introduction — there is a place for you at
+          Startup Park.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a
+            routerLink="/contact"
+            class="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-sp-primary transition hover:bg-sp-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-deep">
+            Start a conversation
+          </a>
+          <a
+            routerLink="/ecosystem"
+            class="inline-flex items-center justify-center border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Join the ecosystem
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
