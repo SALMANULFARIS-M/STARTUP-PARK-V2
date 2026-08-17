@@ -39,10 +39,10 @@ src/app/
 │   ├── about/
 │   ├── ecosystem/
 │   ├── programs/
-│   ├── Space/
-│   ├── facilities/
+│   ├── space/
 │   ├── events/
 │   ├── gallery/
+│   ├── partner/
 │   └── contact/
 │
 ├── data/
@@ -50,14 +50,22 @@ src/app/
 │   ├── home.data.ts
 │   ├── ecosystem.data.ts
 │   ├── programs.data.ts
-│   ├── facilities.data.ts
+│   ├── space.data.ts
 │   ├── events.data.ts
-│   └── gallery.data.ts
+│   ├── gallery.data.ts
+│   ├── partner.data.ts        (six expansion models + minimum requirement)
+│   ├── testimonials.data.ts   (shared, tagged testimonial pool)
+│   ├── leadership.data.ts     (Chairman WOI / CEO WOI India / CEO Startup Park)
+│   └── impact.data.ts         (current/verified impact vs 2030 goals)
 │
 ├── models/
 │   ├── event.model.ts
-│   ├── facility.model.ts
-│   └── gallery.model.ts
+│   ├── space.model.ts
+│   ├── gallery.model.ts
+│   ├── expansion-model.model.ts   (partner page: for/how-it-works/term)
+│   ├── testimonial.model.ts
+│   ├── leadership.model.ts        (includes a `verified: boolean` flag)
+│   └── impact.model.ts
 │
 ├── services/
 │   └── only-real-application-services/
@@ -82,17 +90,33 @@ Create a folder/component only when:
 
 Avoid architecture for architecture's sake.
 
+## Current Pass — Non-Goals
+
+This documentation pass (adding `/partner` and the expansion-model content architecture) is docs-only. It explicitly does not:
+
+- change any file under `src/app/**`
+- redesign `header.html`/`header.css` (nav *data* changes are documented but not applied)
+- implement the homepage
+- add dependencies
+- optimize the hero video
+- remove existing functionality
+- create more than one route (`/partner`) for the business/expansion audience
+- create per-expansion-model routes
+- create `/space/coworking` or `/space/facilities`
+
 ## Route Map
 
 /
 ├── /about
 ├── /ecosystem
 ├── /programs
-├── /coworking
-├── /facilities
+├── /space
 ├── /events
 ├── /gallery
+├── /partner
 └── /contact
+
+`/partner` is a single top-level page for the business/expansion audience (property owners, governments, landowners, regional operators, strategic partners). Do not create a route per expansion model.
 
 Use the existing Angular standalone lazy-loading approach.
 
@@ -100,36 +124,34 @@ Future dynamic routes are allowed only when needed:
 
 /events/:slug
 /programs/:slug
-/facilities/:slug
+/space/:slug
 
-Do not build dynamic detail routes prematurely.
+Do not build dynamic detail routes prematurely. Do not build `/space/coworking` or `/space/facilities` yet.
 
 ## Current-to-Target Migration
 
-### Current:
+### Current (actual repo state — verified against `src/app/pages/`):
 
 pages/
 ├── about/
 ├── contact/
-├── coworking/
 ├── ecosystem/
-├── home/
-└── services/
+└── home/
+
+Only `header`, `footer`, `about`, `ecosystem`, `home`, `contact` exist today. `app.routes.ts` only registers `/`, `/about`, `/ecosystem`, `/contact`. There is no `services/` folder in the current repo — earlier docs describing a services-to-programs rename described an intended migration, not the actual current state.
 
 ### Target:
 
 pages/
 ├── about/
 ├── contact/
-├── coworking/
 ├── ecosystem/
 ├── home/
 ├── programs/
-├── facilities/
+├── space/
 ├── events/
-└── gallery/
-
-The existing services concept should become programs.
+├── gallery/
+└── partner/
 
 Preserve useful existing implementation rather than deleting and rebuilding blindly.
 
@@ -168,13 +190,25 @@ data/
 ├── home.data.ts
 ├── ecosystem.data.ts
 ├── programs.data.ts
-├── facilities.data.ts
+├── space.data.ts
 ├── events.data.ts
-└── gallery.data.ts
+├── gallery.data.ts
+├── partner.data.ts
+├── testimonials.data.ts
+├── leadership.data.ts
+└── impact.data.ts
 
 This makes future CMS/API integration possible without redesigning the UI.
 
 Major claims should have one authoritative source.
+
+### Shared/tagged pool pattern (testimonials)
+
+`testimonials.data.ts` holds a single pool of testimonial entries, each tagged (e.g. `partner-trust`, `homepage-highlight`, `ecosystem`) rather than being duplicated per page. Page components select a subset by tag/id at render time. Do not copy testimonial content into multiple data files.
+
+### Verified-flag pattern (leadership)
+
+`leadership.data.ts` entries carry a `verified: boolean`. The Startup Park CEO entry is `verified: false` because the source PDF uses two different spellings for the same person ("ArunDas Janardhanan" vs "Arundas Janathan") — this must be confirmed with the client before the entry is used in production copy. Do not silently pick a spelling to make the flag disappear.
 
 ## Models
 
@@ -183,9 +217,13 @@ Use types/models only where they provide consistency.
 ### Potential:
 
 - Event
-- Facility
+- Space (facility)
 - GalleryItem
 - Program
+- ExpansionModel (partner page: id, number, title, audience/for, howItWorks, term)
+- Testimonial (quote, name, role, tags)
+- LeadershipMessage (name, title, message, quote, verified)
+- ImpactMetric (label, value, current vs 2030 goal)
 
 Do not create interfaces for trivial one-off objects.
 
@@ -362,7 +400,7 @@ Do not mix architecture, visual redesign and unrelated fixes.
 - About
 - Ecosystem
 - Programs
-- Coworking + Facilities
+- Space
 - Events
 - Gallery
 - Contact

@@ -58,7 +58,7 @@
 
       <div class="mt-10 flex flex-wrap items-center gap-5">
         <a
-          routerLink="/coworking"
+          routerLink="/space"
           class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
           Explore the park
         </a>
@@ -82,118 +82,124 @@
 
   <!-- Content layer scrolls over the cinematic stage -->
   <div id="discover" class="relative z-10">
-    <!-- Impact -->
-    <section
-      class="rounded-t-3xl bg-sp-light px-6 py-20 text-sp-neutral lg:rounded-t-[2.5rem] lg:px-8 lg:py-28"
-      aria-labelledby="impact-heading">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
+    <!-- 2. What is Startup Park -->
+    <section class="rounded-t-3xl bg-white px-6 py-20 text-sp-neutral lg:rounded-t-[2.5rem] lg:px-8 lg:py-28" aria-labelledby="what-is-heading">
+      <div class="mx-auto max-w-5xl">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">What is Startup Park?</p>
+        <h2 id="what-is-heading" class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+          An entrepreneurial infrastructure ecosystem.
+        </h2>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-sp-neutral/75">{{ whatIsStartupPark }}</p>
+
+        <div class="mt-12 grid gap-8 sm:grid-cols-3">
           <div>
-            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
-              Impact at a glance
-            </p>
-            <h2
-              id="impact-heading"
-              class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl lg:text-5xl">
-              Real numbers from a real ecosystem.
-            </h2>
+            <p class="text-[0.65rem] font-semibold tracking-[0.2em] text-sp-primary uppercase">Vision</p>
+            <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ vision }}</p>
           </div>
-          <p class="max-w-md text-base leading-7 text-sp-neutral/70">
-            From first desk to first round — Startup Park is designed to compound founder progress
-            across space, programs and community.
-          </p>
+          <div>
+            <p class="text-[0.65rem] font-semibold tracking-[0.2em] text-sp-primary uppercase">Mission</p>
+            <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ mission }}</p>
+          </div>
+          <div>
+            <p class="text-[0.65rem] font-semibold tracking-[0.2em] text-sp-primary uppercase">Purpose</p>
+            <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ purpose }}</p>
+          </div>
         </div>
-
-        <dl class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-sp-primary/15 bg-sp-primary/10 sm:grid-cols-3">
-          @for (stat of stats(); track stat.label) {
-            <div class="bg-sp-light px-8 py-10">
-              <dt class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
-                {{ stat.label }}
-              </dt>
-              <dd class="font-display mt-3 text-4xl tracking-tight text-sp-deep sm:text-5xl">
-                {{ stat.value }}
-              </dd>
-            </div>
-          }
-        </dl>
+        <a
+          routerLink="/about"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+          Read our story
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <!-- Pillars -->
-    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="pillars-heading">
+    <!-- 3. Ecosystem -->
+    <section class="bg-sp-light px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="ecosystem-heading">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-2xl">
-          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
-            Three ways in
-          </p>
-          <h2
-            id="pillars-heading"
-            class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
-            Everything a founder needs — under one roof.
-          </h2>
-        </div>
-
-        <div class="mt-14 grid gap-6 lg:grid-cols-3">
-          @for (pillar of pillars(); track pillar.number) {
-            <article
-              class="pillar-card group flex flex-col justify-between border border-sp-primary/12 bg-sp-light/40 p-8 lg:min-h-80">
-              <div>
-                <p class="font-display text-2xl text-sp-primary/80">{{ pillar.number }}</p>
-                <h3 class="mt-6 text-xl font-semibold tracking-tight text-sp-deep">
-                  {{ pillar.title }}
-                </h3>
-                <p class="mt-4 text-sm leading-7 text-sp-neutral/70">
-                  {{ pillar.description }}
-                </p>
-              </div>
-              <a
-                [routerLink]="pillar.link"
-                class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary transition group-hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
-                {{ pillar.linkLabel }}
-                <span aria-hidden="true">→</span>
-              </a>
-            </article>
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">The Ecosystem</p>
+        <h2 id="ecosystem-heading" class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+          {{ ecosystemIntro }}
+        </h2>
+        <ul class="mt-10 flex flex-wrap gap-3">
+          @for (participant of ecosystemParticipants; track participant.id) {
+            <li class="border border-sp-primary/20 bg-white px-4 py-2 text-sm font-medium text-sp-deep">
+              {{ participant.name }}
+            </li>
           }
-        </div>
+        </ul>
+        <a
+          routerLink="/ecosystem"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+          Meet the network
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <!-- Immersive moment strip -->
+    <!-- 4. Founder journey -->
+    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="journey-heading">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">The Founder Journey</p>
+        <h2 id="journey-heading" class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+          {{ founderJourneyIntro }}
+        </h2>
+        <ol class="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
+          @for (stage of programStages; track stage.id) {
+            <li class="flex items-baseline gap-3 border-t border-sp-primary/15 pt-3">
+              <span class="font-display text-sm text-sp-primary/70">{{ stage.number }}</span>
+              <span class="text-sm font-medium text-sp-deep">{{ stage.title }}</span>
+            </li>
+          }
+        </ol>
+        <a
+          routerLink="/programs"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+          See the full journey
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. The Space -->
     <section
       class="relative overflow-hidden bg-sp-deep px-6 py-20 lg:px-8 lg:py-28"
       aria-labelledby="moments-heading">
-      <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(42,142,158,0.18),transparent_50%),radial-gradient(circle_at_80%_20%,rgba(120,214,227,0.12),transparent_45%)]"
-        aria-hidden="true"></div>
-
       <div class="relative mx-auto max-w-7xl">
-        <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">
+          The Space
+        </p>
+        <h2
+          id="moments-heading"
+          class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          {{ spaceIntro }}
+        </h2>
+
+        <ul class="mt-8 flex flex-wrap gap-3">
+          @for (cluster of spaceClusters; track cluster.id) {
+            <li class="border border-sp-accent/30 px-4 py-2 text-sm font-medium text-sp-accent uppercase tracking-wide">
+              {{ cluster.label }}
+            </li>
+          }
+        </ul>
+
+        <div class="mt-16 grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
-            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">
-              Inside the park
-            </p>
-            <h2
-              id="moments-heading"
-              class="font-display mt-4 text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Spaces that change how work
-              <span class="text-sp-accent italic">feels</span>.
-            </h2>
-            <blockquote class="mt-10 border-l-2 border-sp-primary pl-6 text-lg leading-8 text-sp-light/80">
+            <blockquote class="border-l-2 border-sp-primary pl-6 text-lg leading-8 text-sp-light/80">
               "The best opportunities rarely announce themselves — they arrive through people,
               rooms and the right moment."
             </blockquote>
             <a
-              routerLink="/contact"
-              class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-sp-accent transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
-              Book a walkthrough
+              routerLink="/space"
+              class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-sp-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+              Explore the space
               <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <ul class="space-y-4">
+          <ul class="space-y-4" #ecosystemTrigger>
             @for (moment of moments(); track moment.label) {
-              <li
-                class="border border-white/10 bg-white/5 px-6 py-5 backdrop-blur-sm transition hover:border-sp-primary/40 hover:bg-white/8">
+              <li class="border border-white/10 bg-white/5 px-6 py-5">
                 <p class="font-semibold text-white">{{ moment.label }}</p>
                 <p class="mt-1 text-sm leading-6 text-sp-light/60">{{ moment.detail }}</p>
               </li>
@@ -229,7 +235,115 @@
       </div>
     </section>
 
-    <!-- Closing CTA -->
+    <!-- 6. Latest activity -->
+    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="activity-heading">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">Updates</p>
+        <h2 id="activity-heading" class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+          {{ latestActivityIntro }}
+        </h2>
+        <p class="mt-3 max-w-xl rounded-md bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+          Sample placeholder listings — no real events are confirmed here yet.
+        </p>
+        <div class="mt-10 grid gap-6 sm:grid-cols-3">
+          @for (event of latestEvents; track event.id) {
+            <article class="border border-sp-primary/12 bg-sp-light/40 p-6">
+              <p class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">{{ event.category }}</p>
+              <h3 class="mt-2 text-base font-semibold text-sp-deep">{{ event.title }}</h3>
+              <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ event.summary }}</p>
+            </article>
+          }
+        </div>
+        <a
+          routerLink="/events"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sp-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+          See all updates
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. Impact -->
+    <section
+      class="bg-sp-light px-6 py-20 text-sp-neutral lg:px-8 lg:py-28"
+      aria-labelledby="impact-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
+          <div>
+            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
+              Impact &amp; Vision
+            </p>
+            <h2
+              id="impact-heading"
+              class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl lg:text-5xl">
+              Building toward measurable impact.
+            </h2>
+          </div>
+          <p class="max-w-md text-base leading-7 text-sp-neutral/70">
+            From first desk to first round — Startup Park is designed to compound founder progress
+            across space, programs and community.
+          </p>
+        </div>
+
+        <dl class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-sp-primary/15 bg-sp-primary/10 sm:grid-cols-3">
+          @for (metric of impactMetrics; track metric.id) {
+            <div class="bg-sp-light px-8 py-10">
+              <dt class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+                {{ metric.label }}
+              </dt>
+              <dd class="font-display mt-3 text-4xl tracking-tight text-sp-deep sm:text-5xl">
+                {{ metric.value }}
+              </dd>
+            </div>
+          }
+        </dl>
+        <p class="mt-4 max-w-2xl rounded-md bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+          Figures pending verification — not sourced from the official Startup Park PDF or brochure.
+          To be confirmed before production publication.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. Trust -->
+    @if (trustTestimonials.length) {
+      <section class="bg-sp-deep px-6 py-20 text-white lg:px-8 lg:py-28" aria-labelledby="trust-heading">
+        <div class="mx-auto max-w-7xl">
+          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">In their words</p>
+          <h2 id="trust-heading" class="font-display mt-4 max-w-2xl text-3xl leading-tight tracking-tight sm:text-4xl">
+            Selected voices from the ecosystem.
+          </h2>
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            @for (testimonial of trustTestimonials; track testimonial.id) {
+              <blockquote class="border border-white/15 p-6 text-sm leading-6 text-sp-light/85">
+                &ldquo;{{ testimonial.quote }}&rdquo;
+                <footer class="mt-3 text-xs font-semibold tracking-wide text-sp-accent uppercase">
+                  {{ testimonial.name }}@if (testimonial.role) {, {{ testimonial.role }}}
+                </footer>
+              </blockquote>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- 9. Partner invitation -->
+    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="partner-heading">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">Partner With Us</p>
+        <h2 id="partner-heading" class="font-display mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
+          {{ partnerInvitation.heading }}
+        </h2>
+        <p class="mt-6 text-base leading-7 text-sp-neutral/75">{{ partnerInvitation.body }}</p>
+        <a
+          routerLink="/partner"
+          class="mt-8 inline-flex items-center justify-center gap-2 bg-sp-primary px-6 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+          {{ partnerInvitation.ctaLabel }}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 10. Closing CTA -->
     <section class="bg-sp-primary px-6 py-20 text-center lg:px-8 lg:py-28">
       <div class="mx-auto max-w-2xl">
         <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-light/80 uppercase">

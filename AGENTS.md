@@ -77,10 +77,10 @@ pages/
 ├── about/
 ├── ecosystem/
 ├── programs/
-├── coworking/
-├── facilities/
+├── space/
 ├── events/
 ├── gallery/
+├── partner/
 └── contact/
 
 Do not create all folders/components merely because they appear in documentation. Create them when implementation requires them.
@@ -93,11 +93,13 @@ Target public routes:
 /about
 /ecosystem
 /programs
-/coworking
-/facilities
+/space
 /events
 /gallery
+/partner
 /contact
+
+`/partner` is a single top-level page for the business/ecosystem-expansion audience (property owners, governments, landowners, regional operators, strategic partners). Do not create separate routes per expansion model and do not create `/space/coworking` or `/space/facilities` yet. See PROJECT_CONTEXT.md and STARTUP_PARK_WEBSITE_BLUEPRINT.md for the full audience and content split.
 
 Use the existing lazy-loaded standalone route pattern.
 
@@ -130,9 +132,12 @@ site.data.ts
 home.data.ts
 ecosystem.data.ts
 programs.data.ts
-facilities.data.ts
 events.data.ts
 gallery.data.ts
+partner.data.ts        (six expansion models + minimum requirement)
+testimonials.data.ts   (shared, tagged testimonial pool)
+leadership.data.ts     (Chairman WOI / CEO WOI India / CEO Startup Park)
+impact.data.ts         (current/verified impact vs future goals)
 
 Do not create data files for trivial one-off content.
 
@@ -427,21 +432,23 @@ Do not continuously rewrite it for small CSS changes.
 
 ## Current Progress
 
-- [✔] Project setup
-- [x] Header
-- [x] Final design system
-- [x] Hero
-- [x] Homepage journey
-- [x] Impact
-- [x] Events
+Reflects the actual state of `src/app/pages/` — verify against the repo before trusting this list.
+
+- [x] Project setup
+- [x] Header (nav data is stale — points to /coworking, /services; needs update to target IA)
+- [ ] Final design system
+- [ ] Hero
+- [ ] Homepage journey
+- [ ] Impact
+- [ ] Events
 - [x] Footer
 - [x] About
 - [x] Ecosystem
-- [x] Programs
-- [x] Coworking
-- [x] Facilities
-- [x] Gallery
+- [ ] Programs
+- [ ] Space
+- [ ] Gallery
 - [x] Contact
+- [ ] Partner (new — see /partner architecture in PROJECT_CONTEXT.md)
 
 ## Most Important Rule
 

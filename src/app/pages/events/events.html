@@ -1,0 +1,49 @@
+<main class="bg-white text-sp-neutral">
+  <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">Updates</p>
+      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">
+        Events, workshops and what's happening now.
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">
+        A living layer for events, workshops, bootcamps, pitch days, panel discussions, product launches,
+        community gatherings, announcements and startup stories.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pt-8 lg:px-8" aria-label="Content status">
+    <div class="mx-auto max-w-3xl rounded-md bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-900">
+      The listings below are <strong>sample placeholder content</strong> only, used to structure this page.
+      No real Startup Park events are confirmed here yet.
+    </div>
+  </section>
+
+  <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="events-heading">
+    <h2 id="events-heading" class="sr-only">Sample listings</h2>
+    <div class="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+      @for (event of events; track event.id) {
+        <article class="border border-sp-primary/12 bg-sp-light/40 p-6">
+          <p class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+            {{ event.category }}
+          </p>
+          <h3 class="mt-2 text-lg font-semibold text-sp-deep">{{ event.title }}</h3>
+          <p class="mt-2 text-sm leading-6 text-sp-neutral/75">{{ event.summary }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
+    <div class="mx-auto max-w-xl">
+      <h2 class="font-display text-3xl tracking-tight text-white">Want to see the park's photos too?</h2>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          routerLink="/gallery"
+          class="inline-flex items-center justify-center bg-white px-6 py-3 text-sm font-semibold text-sp-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-deep">
+          Visit the gallery
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

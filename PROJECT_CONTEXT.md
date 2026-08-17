@@ -15,7 +15,7 @@ The website should showcase:
 - Investors and partners
 - Success stories
 - Innovation
-- Coworking and facilities
+- Space
 - Startup Park's vision and impact
 
 The experience should make a visitor understand what Startup Park is quickly, while also giving them a strong visual memory of the brand.
@@ -77,11 +77,13 @@ The existing architecture should be inspected before adding or moving anything.
 ├── /about
 ├── /ecosystem
 ├── /programs
-├── /coworking
-├── /facilities
+├── /space
 ├── /events
 ├── /gallery
+├── /partner
 └── /contact
+
+`/partner` serves the business/ecosystem-expansion audience (property owners, business centre/mall/commercial complex owners, governments and public agencies, landowners, regional operators, business groups, entrepreneurs interested in expansion, strategic partners) — distinct from the founder-facing ecosystem audience served by the rest of the site. It is a single top-level page; the six expansion models are sections within it, not separate routes.
 
 Potential future detail routes may include:
 
@@ -151,11 +153,10 @@ The founder journey currently identified from the Startup Park brochure:
 - Operational Playbooks
 - Network & Exposure
 
-### Coworking
+### Space
 
-Position coworking as part of the Startup Park ecosystem, not as a generic commercial coworking product.
+Position Space as part of the Startup Park ecosystem, not as a generic commercial Space product.
 
-### Facilities
 
 The brochure identifies:
 
@@ -208,6 +209,27 @@ Suggested categories:
 - Workspaces
 - Moments
 
+### Partner
+
+Serves the business/ecosystem-expansion audience — property owners, business centre/mall/commercial complex owners, governments and public agencies, landowners, regional operators, business groups, entrepreneurs interested in expansion, and strategic partners. This is a separate audience from the founder-facing ecosystem pages.
+
+Scope:
+
+- Partnership opportunity framing — why build/expand with Startup Park (brief, partner-specific; not a restatement of the full vision/mission)
+- The six expansion models, in the official terminology: Partnership, Master Lease, Public-Private Partnership, Joint Venture, Franchise, Space Revival — who each is for, how it works, term
+- Minimum requirement (1,00,000 sq ft built-up space or equivalent developable land)
+- Selective trust/social proof — a credibility-oriented subset of the shared testimonial pool (see Testimonials Architecture below), not the full testimonial list
+- Partnership enquiry CTA
+
+Do not duplicate on this page:
+
+- Full vision/mission/purpose statements (belongs on About/Home)
+- Full leadership messages (belongs on About)
+- Full facilities list (belongs on Space)
+- General ecosystem/founder-facing content
+
+Do not create separate routes per expansion model. Do not invent additional expansion models beyond the six defined in the source PDF.
+
 ### Contact
 
 Support clear paths for:
@@ -216,42 +238,44 @@ Support clear paths for:
 - Investors
 - Mentors
 - Partners
-- Coworking enquiries
+- Space enquiries
 - Events
 - General enquiries
 
 ## Current Progress
 
+Reflects the actual state of `src/app/pages/` in the repo — verify before trusting this list; it previously drifted from reality.
+
 - [x] Project setup
-- [x] Header
-- [x] Final design system
-- [x] Hero
-- [x] Homepage journey
-- [x] Impact
-- [x] Events
+- [x] Header (exists; nav data is stale — points to /coworking, /services, which don't match the target route list above)
+- [ ] Final design system
+- [ ] Hero
+- [ ] Homepage journey
+- [ ] Impact
+- [ ] Events
 - [x] Footer
 - [x] About
 - [x] Ecosystem
-- [x] Programs
-- [x] Coworking
-- [x] Facilities
-- [x] Gallery
+- [ ] Programs
+- [ ] Space
+- [ ] Gallery
 - [x] Contact
+- [ ] Partner (new)
 
-The header currently exists and should be preserved unless a deliberate design-system update is approved.
+The header currently exists and should be preserved unless a deliberate design-system update is approved. Its nav data (not its visual design) will need to change to reach the target IA — see STARTUP_PARK_WEBSITE_BLUEPRINT.md Navigation section.
 
 ## Content Source
 
-The Startup Park brochure supplied during development is the primary current reference for:
+The most recently supplied Startup Park content PDF is the current authoritative source. It supersedes older brochure content wherever the two conflict — do not silently prefer older documentation over it. It is the primary reference for:
 
-- Vision
-- Mission
-- Founder positioning
+- Positioning (vision, mission, purpose)
+- Leadership (Chairman WOI, CEO WOI India, CEO Startup Park)
 - Facilities
-- Founder journey
-- Ecosystem messaging
-- Future goals
-- Impact direction
+- Testimonials
+- Founder positioning / ecosystem messaging
+- The business/ecosystem expansion model (six models — new; no older equivalent to reconcile)
+
+Older brochure content (founder journey steps, the 20-item facility list, the four mission pillars) remains usable only where the new PDF does not contradict it. Where it conflicts — e.g. the facility list, or the "Shafi Shoukath as CEO" note below — the new PDF wins and the older item is marked legacy/needs-verification rather than deleted outright.
 
 Important numerical claims must be separated into:
 
@@ -261,6 +285,22 @@ Important numerical claims must be separated into:
 Never present a future goal as an achieved result.
 
 Claims should be verified before final production publication.
+
+### Leadership (source: new PDF — verify before production)
+
+- **Shafi Shoukath** — Chairman, World of IQ (WOI). Note: older documentation referred to him as "CEO" — this is incorrect per the new PDF and should not be used.
+- **Amar Dixit** — CEO, WOI India.
+- **Startup Park CEO** — the new PDF uses two different spellings for the same person: "**ArunDas Janardhanan**" (title/byline usage) and "**Arundas Janathan**" (sign-off usage). This inconsistency is NOT resolved here — flag it for client confirmation before production publication. Do not silently pick one spelling.
+
+### Testimonials Architecture
+
+The new PDF supplies multiple testimonials. Treat them as a single shared, tagged pool (`testimonials.data.ts`) rather than page-specific content:
+
+- Each testimonial belongs to the pool once, tagged for where it may be selectively reused (e.g. `partner-trust`, `homepage-highlight`, `ecosystem`).
+- The homepage gets a small trust section only — not every testimonial.
+- The Partner page gets a selective, credibility-oriented subset (e.g. government/public figures) — not the full list.
+- Other pages may pull selectively from the same pool later.
+- Do not invent testimonials or alter their meaning/wording.
 
 ## Design Direction
 
@@ -458,7 +498,7 @@ Before significant changes:
 - What is Startup Park
 - Ecosystem
 - Founder journey
-- Park/facilities preview
+- Park preview
 - Latest updates
 - Impact
 - Final CTA
@@ -471,8 +511,7 @@ Before significant changes:
 
 ### Phase 5 — Space
 
-- Coworking
-- Facilities
+- Space
 
 ### Phase 6 — Living Content
 

@@ -21,18 +21,23 @@ export class AppHeader {
   protected readonly menuOpen = signal(false);
 
   protected readonly navItems = signal([
-    { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    { label: 'Coworking', path: '/coworking' },
-    { label: 'Services', path: '/services' },
-    { label: 'Contact', path: '/contact' },
+    { label: 'Ecosystem', path: '/ecosystem' },
+    { label: 'Programs', path: '/programs' },
+    { label: 'Space', path: '/space' },
+    { label: 'Updates', path: '/events' },
+    { label: 'Partner With Us', path: '/partner' },
   ]);
 
   protected readonly mobileNavItems = signal([
-    { number: '01', label: 'Home', path: '/' },
-    { number: '02', label: 'About', path: '/about' },
-    { number: '03', label: 'Coworking', path: '/coworking' },
-    { number: '04', label: 'Services', path: '/services' },
+    { number: '01', label: 'About', path: '/about' },
+    { number: '02', label: 'Ecosystem', path: '/ecosystem' },
+    { number: '03', label: 'Programs', path: '/programs' },
+    { number: '04', label: 'Space', path: '/space' },
+    { number: '05', label: 'Events', path: '/events' },
+    { number: '06', label: 'Gallery', path: '/gallery' },
+    { number: '07', label: 'Partner With Us', path: '/partner' },
+    { number: '08', label: 'Contact', path: '/contact' },
   ]);
 
   protected toggleMenu(): void {

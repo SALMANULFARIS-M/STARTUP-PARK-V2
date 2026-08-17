@@ -12,19 +12,34 @@ export const routes: Routes = [
       import('./pages/about/about').then(m => m.About)
   },
   {
-    path: 'coworking',
-    loadComponent: () =>
-      import('./pages/coworking/coworking').then(m => m.Coworking)
-  },
-  {
     path: 'ecosystem',
     loadComponent: () =>
       import('./pages/ecosystem/ecosystem').then(m => m.Ecosystem)
   },
   {
-    path: 'services',
+    path: 'programs',
     loadComponent: () =>
-      import('./pages/services/services').then(m => m.Services)
+      import('./pages/programs/programs').then(m => m.Programs)
+  },
+  {
+    path: 'space',
+    loadComponent: () =>
+      import('./pages/space/space').then(m => m.Space)
+  },
+  {
+    path: 'events',
+    loadComponent: () =>
+      import('./pages/events/events').then(m => m.Events)
+  },
+  {
+    path: 'gallery',
+    loadComponent: () =>
+      import('./pages/gallery/gallery').then(m => m.Gallery)
+  },
+  {
+    path: 'partner',
+    loadComponent: () =>
+      import('./pages/partner/partner').then(m => m.Partner)
   },
   {
     path: 'contact',
