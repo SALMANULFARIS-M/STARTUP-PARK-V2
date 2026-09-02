@@ -7,8 +7,71 @@
   --color-sp-deep: #180d39;
   --color-sp-neutral: #1d1e20;
   --color-sp-accent: #78d6e3;
-  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Headings — Instrument Sans. Confidence comes from scale and spacing,
+     not weight: use 500/600, never 700+. */
+  --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Body / UI / navigation / labels / forms. */
+  --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  /* Rare editorial accent only (e.g. mobile index numerals) — never
+     headlines, navigation or body copy. */
+  --font-editorial: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  /* Fluid type scale. --text-display resolves to ~44px at 390px and
+     ~88px at 1920px, keeping the hero inside the intended
+     42–52px mobile / 72–88px desktop range without a size jump. */
+  --text-display: clamp(2.75rem, 2.1rem + 3vw, 5.5rem);
+  --text-heading: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-label: 0.6875rem;
+}
+
+/* Headings default to Instrument Sans site-wide so every page shares one
+   typographic voice. Kept in @layer base so an explicit font-* utility
+   (e.g. font-editorial) can still override it where intended. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Page H1 system — one Instrument Sans voice across every page.
+     Presence comes from tracking, line-height and restraint, not weight:
+     500 desktop, 600 at small sizes for optical compensation.
+     Three size tiers so long headings stay readable and short ones can
+     carry more scale, rather than forcing one size everywhere. */
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /* Short headings (≤ ~35 chars) — room to be larger. */
+  .page-title-lg {
+    font-size: clamp(2.25rem, 1.55rem + 2.4vw, 4rem);
+  }
+
+  /* Medium headings (~35–50 chars). */
+  .page-title-md {
+    font-size: clamp(2.0625rem, 1.5rem + 1.9vw, 3.375rem);
+  }
+
+  /* Long headings (> ~50 chars) — smaller so they stay readable. */
+  .page-title-sm {
+    font-size: clamp(1.875rem, 1.45rem + 1.4vw, 2.75rem);
+  }
+
+  @media (min-width: 1024px) {
+    .page-title {
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+    }
+  }
 }
 
 html {

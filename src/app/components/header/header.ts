@@ -6,12 +6,12 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -21,23 +21,23 @@ export class AppHeader {
   protected readonly menuOpen = signal(false);
 
   protected readonly navItems = signal([
+    { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
     { label: 'Ecosystem', path: '/ecosystem' },
     { label: 'Programs', path: '/programs' },
     { label: 'Space', path: '/space' },
     { label: 'Updates', path: '/events' },
-    { label: 'Partner With Us', path: '/partner' },
+    { label: 'Contact', path: '/contact' },
   ]);
 
   protected readonly mobileNavItems = signal([
-    { number: '01', label: 'About', path: '/about' },
-    { number: '02', label: 'Ecosystem', path: '/ecosystem' },
-    { number: '03', label: 'Programs', path: '/programs' },
-    { number: '04', label: 'Space', path: '/space' },
-    { number: '05', label: 'Events', path: '/events' },
-    { number: '06', label: 'Gallery', path: '/gallery' },
-    { number: '07', label: 'Partner With Us', path: '/partner' },
-    { number: '08', label: 'Contact', path: '/contact' },
+    { number: '01', label: 'Home', path: '/' },
+    { number: '02', label: 'About', path: '/about' },
+    { number: '03', label: 'Ecosystem', path: '/ecosystem' },
+    { number: '04', label: 'Programs', path: '/programs' },
+    { number: '05', label: 'Space', path: '/space' },
+    { number: '06', label: 'Updates', path: '/events' },
+    { number: '07', label: 'Contact', path: '/contact' },
   ]);
 
   protected toggleMenu(): void {

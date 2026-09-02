@@ -13,6 +13,11 @@ export const MISSION =
 export const PURPOSE =
   'To make the journey of building a business more connected, accessible and capable of creating lasting impact.';
 
+/** Editorial opening line for the "Our Story" section — sets up the
+ * existing PDF-sourced paragraphs below, which remain unchanged. */
+export const STORY_OPENING =
+  "We're not just building a Startup Park. We're building the ecosystem around the next generation of founders.";
+
 export const STORY_PARAGRAPHS: string[] = [
   'Startup Park is an entrepreneurial infrastructure ecosystem built to turn ambition into opportunity and ideas into enduring enterprises.',
   'Designed for the next generation of founders, Startup Park brings together the physical infrastructure, innovation facilities, business services, knowledge, networks and opportunities required to navigate the journey from an early idea to a scalable business.',
@@ -23,7 +28,10 @@ export const STORY_PARAGRAPHS: string[] = [
 export const AMBITION_STATEMENT =
   'Our ambition is to build ecosystems where founders do not merely start businesses, but build enterprises capable of creating value, generating opportunities and contributing to the growth of the communities and economies around them.';
 
-export const TAGLINE = 'Startup Park — Building the Infrastructure for the Entrepreneurs of Tomorrow.';
+export const TAGLINE = 'More than a place to build. An ecosystem built around ambition.';
+
+export const TAGLINE_SUPPORTING =
+  'Startup Park brings the people, resources, knowledge and opportunities founders need to turn ideas into scalable ventures.';
 
 /** Why Startup Park — condensed from the PDF's core positioning. */
 export const WHY_STARTUP_PARK: string[] = [

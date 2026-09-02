@@ -2,8 +2,8 @@
   <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
     <div class="mx-auto max-w-3xl">
       <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">Programs</p>
-      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">
-        The founder journey, not a services menu.
+      <h1 class="page-title page-title-lg mt-5 max-w-2xl">
+        From first idea to market momentum.
       </h1>
       <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">
         Programs is structured as the path a founder actually walks — from first idea to network and
@@ -17,7 +17,7 @@
     <ol class="mx-auto max-w-3xl divide-y divide-sp-primary/10">
       @for (stage of stages; track stage.id) {
         <li class="flex gap-6 py-8">
-          <span class="font-display shrink-0 text-3xl text-sp-primary/70">{{ stage.number }}</span>
+          <span class="font-semibold shrink-0 text-3xl text-sp-primary/70">{{ stage.number }}</span>
           <div>
             <h3 class="text-xl font-semibold text-sp-deep">{{ stage.title }}</h3>
             <p class="mt-2 text-base leading-7 text-sp-neutral/75">{{ stage.description }}</p>
@@ -34,7 +34,7 @@
 
   <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
     <div class="mx-auto max-w-xl">
-      <h2 class="font-display text-3xl tracking-tight text-white">Ready to start your journey?</h2>
+      <h2 class="font-semibold text-3xl tracking-tight text-white">Ready to start your journey?</h2>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           routerLink="/contact"

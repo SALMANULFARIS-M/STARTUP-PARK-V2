@@ -2,12 +2,12 @@
   <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
     <div class="mx-auto max-w-3xl">
       <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">The Ecosystem</p>
-      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">
-        Founders don't grow alone. They grow inside a network.
+      <h1 class="page-title page-title-md mt-5 max-w-2xl">
+        The right people change what's possible.
       </h1>
       <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">
-        Startup Park connects founders with investors, mentors, corporates, institutions, government and
-        industry — reducing the barriers between entrepreneurial potential and meaningful business outcomes.
+        Connect with mentors, investors, industry, partners and fellow founders within an ecosystem
+        designed to move ideas forward.
       </p>
     </div>
   </section>
@@ -17,7 +17,7 @@
       class="border-b border-sp-primary/10 px-6 py-14 lg:px-8 lg:py-16"
       [attr.aria-labelledby]="block.slug">
       <div class="mx-auto max-w-5xl">
-        <h2 [id]="block.slug" class="font-display text-2xl tracking-tight text-sp-deep">{{ block.group }}</h2>
+        <h2 [id]="block.slug" class="font-semibold text-2xl tracking-tight text-sp-deep">{{ block.group }}</h2>
         <div class="mt-8 grid gap-6 sm:grid-cols-2">
           @for (participant of block.participants; track participant.id) {
             <div class="border border-sp-primary/12 bg-sp-light/40 p-6">
@@ -32,7 +32,7 @@
 
   <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
     <div class="mx-auto max-w-xl">
-      <h2 class="font-display text-3xl tracking-tight text-white">Find your place in the ecosystem.</h2>
+      <h2 class="font-semibold text-3xl tracking-tight text-white">Find your place in the ecosystem.</h2>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           routerLink="/programs"

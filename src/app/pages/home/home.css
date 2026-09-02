@@ -1,25 +1,43 @@
-/* Cinematic hero — video grade & atmosphere */
+/* Hero headline — Instrument Sans, restrained weight.
+   Sized so each approved sentence holds a single line from 390px up,
+   giving a clean two-line composition instead of a 4-line wrap.
+   ~40px @390 · ~49px @768 · ~69px @1440 · 80px ceiling. */
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 1024px) {
+  .hero-headline {
+    /* Lighter and tighter at display size — presence without bulk. */
+    font-weight: 500;
+    line-height: 0.99;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Cinematic hero — full-bleed video grade & atmosphere */
 .hero-video-layer {
-  filter: saturate(0.75) contrast(1.08) brightness(0.72);
+  filter: saturate(0.85) contrast(1.06) brightness(0.85);
   transform: scale(1.04);
 }
 
+/* Bottom-anchored grade for copy legibility + a light top grade for the
+   header — the middle of the frame (where the building sits) stays clear. */
 .hero-grade {
   background:
-    linear-gradient(
-      165deg,
-      rgba(24, 13, 57, 0.92) 0%,
-      rgba(24, 13, 57, 0.55) 38%,
-      rgba(42, 142, 158, 0.28) 100%
-    ),
-    linear-gradient(to top, rgba(24, 13, 57, 0.95) 0%, transparent 42%);
+    linear-gradient(to top, rgba(24, 13, 57, 0.88) 0%, rgba(24, 13, 57, 0.5) 24%, transparent 54%),
+    linear-gradient(to bottom, rgba(24, 13, 57, 0.4) 0%, transparent 24%);
 }
 
 .hero-vignette {
   background: radial-gradient(
-    ellipse 90% 80% at 50% 50%,
-    transparent 35%,
-    rgba(24, 13, 57, 0.55) 100%
+    ellipse 90% 80% at 50% 45%,
+    transparent 45%,
+    rgba(24, 13, 57, 0.35) 100%
   );
 }
 
@@ -28,13 +46,29 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.hero-letterbox-top,
-.hero-letterbox-bottom {
-  background: linear-gradient(to bottom, #180d39, transparent);
+/* One-shot entrance reveal — eyebrow, headline, then copy/CTA staggered in */
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hero-letterbox-bottom {
-  background: linear-gradient(to top, #180d39, transparent);
+.hero-reveal {
+  animation: hero-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.hero-reveal-delay-2 {
+  animation-delay: 0.24s;
 }
 
 /* Scroll cue */
@@ -55,22 +89,6 @@
   animation: scroll-pulse 2.2s ease-in-out infinite;
 }
 
-/* Live badge pulse */
-@keyframes live-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(120, 214, 227, 0.35);
-  }
-
-  50% {
-    box-shadow: 0 0 0 6px rgba(120, 214, 227, 0);
-  }
-}
-
-.film-badge {
-  animation: live-glow 3s ease-in-out infinite;
-}
-
 /* Pillar hover */
 .pillar-card {
   transition:
@@ -89,7 +107,7 @@
   }
 
   .scroll-cue-line,
-  .film-badge {
+  .hero-reveal {
     animation: none;
   }
 

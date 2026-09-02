@@ -2,9 +2,12 @@
   <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
     <div class="mx-auto max-w-3xl">
       <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">Space</p>
-      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">
-        Work. Build. Connect. Learn. Create. Live.
+      <h1 class="page-title page-title-md mt-5 max-w-2xl">
+        A place built for the work behind the venture.
       </h1>
+      <p class="mt-4 text-sm font-semibold tracking-wide text-sp-accent uppercase">
+        Work. Build. Connect. Learn. Create. Live.
+      </p>
       <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">
         A physical home for every stage of the founder journey — from the first desk to the first pitch.
       </p>
@@ -14,7 +17,7 @@
   @for (cluster of clusters; track cluster.id) {
     <section class="border-b border-sp-primary/10 px-6 py-14 lg:px-8 lg:py-16" [attr.aria-labelledby]="cluster.id">
       <div class="mx-auto max-w-5xl">
-        <h2 [id]="cluster.id" class="font-display text-2xl tracking-tight text-sp-deep">{{ cluster.label }}</h2>
+        <h2 [id]="cluster.id" class="font-semibold text-2xl tracking-tight text-sp-deep">{{ cluster.label }}</h2>
         <p class="mt-2 text-sm text-sp-neutral/60">{{ cluster.description }}</p>
         <div class="mt-8 grid gap-6 sm:grid-cols-2">
           @for (facility of cluster.facilities; track facility.id) {
@@ -35,7 +38,7 @@
 
   <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
     <div class="mx-auto max-w-xl">
-      <h2 class="font-display text-3xl tracking-tight text-white">Come see the park for yourself.</h2>
+      <h2 class="font-semibold text-3xl tracking-tight text-white">Come see the park for yourself.</h2>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           routerLink="/contact"

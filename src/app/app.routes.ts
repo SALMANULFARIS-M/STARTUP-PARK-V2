@@ -47,6 +47,18 @@ export const routes: Routes = [
       import('./pages/contact/contact').then(m => m.Contact)
   },
   {
+    path: 'founder-card',
+    loadComponent: () =>
+      import('./pages/founder-card/founder-card').then(m => m.FounderCard)
+  },
+  {
+    path: 'founder-card/checkout',
+    loadComponent: () =>
+      import('./pages/founder-card-checkout/founder-card-checkout').then(
+        m => m.FounderCardCheckout
+      )
+  },
+  {
     path: '**',
     redirectTo: ''
   }

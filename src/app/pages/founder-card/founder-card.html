@@ -1,0 +1,270 @@
+<main class="bg-white text-sp-neutral">
+  <!-- Hero -->
+  <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
+    <div class="mx-auto max-w-4xl">
+      <p class="text-xs font-semibold tracking-[0.15em] text-sp-accent uppercase sm:tracking-[0.22em]">
+        {{ hero.eyebrow }}
+      </p>
+      <h1 class="page-title page-title-md mt-5 max-w-3xl">{{ hero.title }}</h1>
+      <p class="mt-4 text-lg font-medium text-sp-light/90">{{ hero.tagline }}</p>
+      <p class="mt-5 max-w-xl text-base leading-7 text-sp-light/75">{{ hero.paragraph }}</p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a
+          routerLink="/founder-card/checkout"
+          class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+          {{ hero.primaryCta }}
+        </a>
+        <a
+          href="#plans"
+          class="group inline-flex items-center gap-2 text-sm font-medium text-sp-light/80 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
+          {{ hero.secondaryCta }}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Founder Card -->
+  <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="values-heading">
+    <div class="mx-auto max-w-5xl">
+      <h2 id="values-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        {{ values.heading }}
+      </h2>
+      <p class="mt-6 max-w-3xl text-base leading-7 text-sp-neutral/80">{{ values.lead }}</p>
+
+      <ul class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        @for (item of values.items; track item.title) {
+          <li class="border-t border-sp-primary/15 pt-4">
+            <h3 class="text-base font-semibold text-sp-deep">{{ item.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ item.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans" class="bg-sp-light px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="plans-heading">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="plans-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        Founder Card memberships
+      </h2>
+      <p class="mt-3 text-sm text-sp-neutral/60">
+        Every plan is a recurring monthly membership.
+      </p>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        @for (plan of plans; track plan.id) {
+          <article
+            class="flex flex-col border bg-white p-8"
+            [class]="plan.featured ? 'border-sp-primary' : 'border-sp-primary/15'">
+            @if (plan.badge) {
+              <p class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+                {{ plan.badge }}
+              </p>
+            }
+            <h3 class="mt-2 text-xl font-semibold text-sp-deep">{{ plan.name }}</h3>
+            <p class="mt-1 text-sm text-sp-neutral/60">{{ plan.positioning }}</p>
+
+            <p class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-semibold tracking-tight text-sp-deep">
+                {{ plan.currency }}{{ plan.price }}
+              </span>
+              <span class="text-sm text-sp-neutral/60">/ {{ plan.billingPeriod }}</span>
+            </p>
+
+            <p class="mt-5 text-sm leading-6 text-sp-neutral/75">{{ plan.description }}</p>
+            <p class="mt-4 text-xs font-medium tracking-wide text-sp-primary uppercase">
+              Ideal for: {{ plan.idealFor }}
+            </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm leading-6 text-sp-neutral/80">
+              @for (highlight of plan.highlights; track highlight) {
+                <li class="flex gap-2.5">
+                  <span aria-hidden="true" class="mt-1 text-sp-primary">—</span>
+                  <span>{{ highlight }}</span>
+                </li>
+              }
+            </ul>
+
+            @if (isExpanded(plan.id)) {
+              <div class="mt-6 border-t border-sp-primary/15 pt-5">
+                <h4 class="text-xs font-semibold tracking-[0.18em] text-sp-primary uppercase">
+                  All benefits
+                </h4>
+                <ul class="mt-4 space-y-2.5 text-sm leading-6 text-sp-neutral/80">
+                  @for (benefit of plan.benefits; track benefit) {
+                    <li class="flex gap-2.5">
+                      <span aria-hidden="true" class="mt-1 text-sp-primary">—</span>
+                      <span>{{ benefit }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <button
+              type="button"
+              (click)="toggleBenefits(plan.id)"
+              [attr.aria-expanded]="isExpanded(plan.id)"
+              class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-sp-primary transition hover:text-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+              {{ isExpanded(plan.id) ? 'Hide benefits' : 'View all benefits' }}
+              <span aria-hidden="true">{{ isExpanded(plan.id) ? '↑' : '↓' }}</span>
+            </button>
+
+            <a
+              [routerLink]="'/founder-card/checkout'"
+              [queryParams]="{ plan: plan.id }"
+              class="mt-8 inline-flex items-center justify-center px-6 py-3 text-sm font-semibold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary"
+              [class]="
+                plan.featured
+                  ? 'bg-sp-primary text-white hover:bg-sp-primary-dark'
+                  : 'border border-sp-primary text-sp-primary hover:bg-sp-primary hover:text-white'
+              ">
+              {{ plan.ctaLabel }}
+            </a>
+          </article>
+        }
+      </div>
+
+      <p class="mt-8 max-w-3xl text-xs leading-5 text-sp-neutral/60">{{ footnote }}</p>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="comparison-heading">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="comparison-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        Compare the plans
+      </h2>
+
+      <div class="mt-10 overflow-x-auto">
+        <table class="w-full min-w-[42rem] border-collapse text-left text-sm">
+          <caption class="sr-only">Founder Card plan comparison</caption>
+          <thead>
+            <tr class="border-b border-sp-primary/20">
+              <th scope="col" class="py-4 pr-4 font-semibold text-sp-deep">Benefit</th>
+              @for (plan of plans; track plan.id) {
+                <th scope="col" class="px-4 py-4 font-semibold text-sp-deep">{{ plan.name }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of comparison; track row.label) {
+              <tr class="border-b border-sp-primary/10">
+                <th scope="row" class="py-4 pr-4 font-medium text-sp-neutral/80">{{ row.label }}</th>
+                @for (plan of plans; track plan.id) {
+                  <td class="px-4 py-4 text-sp-neutral/75">
+                    @if (row.values[plan.id] === true) {
+                      <span class="text-sp-primary" aria-label="Included">✓</span>
+                    } @else if (row.values[plan.id] === false || !row.values[plan.id]) {
+                      <span class="text-sp-neutral/30" aria-label="Not included">—</span>
+                    } @else {
+                      {{ row.values[plan.id] }}
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-6 max-w-3xl text-xs leading-5 text-sp-neutral/60">{{ footnote }}</p>
+    </div>
+  </section>
+
+  <!-- Infrastructure -->
+  <section class="bg-sp-deep px-6 py-16 text-white lg:px-8 lg:py-20" aria-labelledby="infrastructure-heading">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="infrastructure-heading" class="text-3xl font-semibold tracking-tight">
+        Infrastructure access
+      </h2>
+
+      <ul class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        @for (facility of facilities; track facility.title) {
+          <li class="border-t border-white/15 pt-4">
+            <h3 class="text-base font-semibold text-white">{{ facility.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-sp-light/70">{{ facility.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="community-heading">
+    <div class="mx-auto max-w-5xl">
+      <h2 id="community-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        {{ community.heading }}
+      </h2>
+      <p class="mt-6 max-w-3xl text-base leading-7 text-sp-neutral/80">{{ community.lead }}</p>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-3">
+        @for (slot of community.slots; track slot.kind) {
+          <article class="border border-sp-primary/15 bg-sp-light/40 p-6">
+            <p class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+              {{ slot.kind }}
+            </p>
+            <p class="mt-3 text-sm leading-6 text-sp-neutral/60">{{ slot.placeholder }}</p>
+          </article>
+        }
+      </div>
+
+      <p class="mt-6 max-w-2xl rounded-md bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+        Placeholder slots — real founder stories and testimonials must be added before publication.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-sp-light px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="steps-heading">
+    <div class="mx-auto max-w-5xl">
+      <h2 id="steps-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        How it works
+      </h2>
+
+      <ol class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        @for (step of steps; track step.title; let i = $index) {
+          <li class="border-t border-sp-primary/20 pt-4">
+            <span class="font-editorial text-lg text-sp-primary">0{{ i + 1 }}</span>
+            <h3 class="mt-1 text-base font-semibold text-sp-deep">{{ step.title }}</h3>
+            <p class="mt-2 text-sm leading-6 text-sp-neutral/70">{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="faq-heading">
+    <div class="mx-auto max-w-3xl">
+      <h2 id="faq-heading" class="text-3xl font-semibold tracking-tight text-sp-deep">
+        Frequently asked questions
+      </h2>
+
+      <dl class="mt-10 divide-y divide-sp-primary/15 border-t border-sp-primary/15">
+        @for (faq of faqs; track faq.question) {
+          <div class="py-6">
+            <dt class="text-base font-semibold text-sp-deep">{{ faq.question }}</dt>
+            <dd class="mt-3 text-sm leading-6 text-sp-neutral/75">{{ faq.answer }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
+    <div class="mx-auto max-w-xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-white">{{ finalCta.heading }}</h2>
+      <p class="mt-4 text-base leading-7 text-sp-light/90">{{ finalCta.text }}</p>
+      <a
+        routerLink="/founder-card/checkout"
+        class="mt-8 inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-sp-primary transition hover:bg-sp-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-deep">
+        {{ finalCta.ctaLabel }}
+      </a>
+    </div>
+  </section>
+</main>

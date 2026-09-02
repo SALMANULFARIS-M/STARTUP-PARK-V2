@@ -1,0 +1,457 @@
+<main class="bg-white text-sp-neutral">
+  <section class="bg-sp-deep px-6 pt-32 pb-12 text-white lg:px-8 lg:pt-40 lg:pb-16">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-xs font-semibold tracking-[0.15em] text-sp-accent uppercase sm:tracking-[0.22em]">
+        Founder Card
+      </p>
+      <h1 class="page-title page-title-lg mt-5 max-w-2xl">Join Startup Park</h1>
+      <p class="mt-5 max-w-xl text-base leading-7 text-sp-light/75">
+        Choose your membership and share your founder details. You can review everything
+        before payment.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 py-14 lg:px-8 lg:py-16">
+    <div class="mx-auto max-w-3xl">
+      @if (outcome() === 'none') {
+        <!-- Step indicator -->
+        <ol class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-sp-primary/15 pb-6">
+          @for (label of stepLabels; track label; let i = $index) {
+            <li class="flex items-center gap-3">
+              <span
+                class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold"
+                [class]="
+                  step() > i + 1
+                    ? 'bg-sp-primary text-white'
+                    : step() === i + 1
+                      ? 'bg-sp-primary text-white'
+                      : 'border border-sp-primary/30 text-sp-neutral/50'
+                ">
+                {{ i + 1 }}
+              </span>
+              <span
+                class="text-sm"
+                [class]="step() === i + 1 ? 'font-semibold text-sp-deep' : 'text-sp-neutral/60'">
+                {{ label }}
+              </span>
+              @if (i < stepLabels.length - 1) {
+                <span aria-hidden="true" class="ml-1 text-sp-neutral/30">→</span>
+              }
+            </li>
+          }
+        </ol>
+      }
+
+      <!-- ---------- OUTCOME: application could not be stored ---------- -->
+      @if (outcome() === 'not-configured') {
+        <div class="border border-amber-300 bg-amber-50 p-8">
+          <h2 class="text-2xl font-semibold tracking-tight text-amber-900">
+            Your application was not submitted online
+          </h2>
+          <p class="mt-4 text-sm leading-6 text-amber-900">
+            Online applications are not connected on this site yet, so nothing was stored and
+            <strong>no payment has been taken</strong>. To apply for
+            {{ selectedPlan().name }}, send your details to the Startup Park team using the
+            button below and they will follow up with next steps.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              [href]="mailtoFallback"
+              class="inline-flex items-center justify-center bg-sp-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+              Email my application
+            </a>
+            <button
+              type="button"
+              (click)="retry()"
+              class="text-sm font-semibold text-sp-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+              Back to review
+            </button>
+          </div>
+
+          <p class="mt-6 text-sm text-amber-900">
+            Or email
+            <a class="font-semibold underline underline-offset-4" [href]="'mailto:' + payment.supportEmail">
+              {{ payment.supportEmail }}
+            </a>
+            directly.
+          </p>
+        </div>
+
+        <div class="mt-10 border border-sp-primary/15 p-8">
+          <h3 class="text-base font-semibold text-sp-deep">
+            What still needs to be connected
+          </h3>
+          <p class="mt-2 text-sm leading-6 text-sp-neutral/70">
+            These steps require backend, payment and CRM integration that is not part of this
+            site yet.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm leading-6 text-sp-neutral/75">
+            @for (item of pendingIntegrations; track item) {
+              <li class="flex gap-2.5">
+                <span aria-hidden="true" class="mt-1 text-sp-primary">—</span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      <!-- ---------- OUTCOME: stored, payment pending ---------- -->
+      @if (outcome() === 'submitted-awaiting-payment') {
+        <div class="border border-sp-primary/25 bg-sp-light/50 p-8">
+          <h2 class="text-2xl font-semibold tracking-tight text-sp-deep">
+            Your application has been received
+          </h2>
+          <p class="mt-4 text-sm leading-6 text-sp-neutral/80">
+            <strong>No payment has been taken.</strong> Online payment is not enabled on this
+            site yet. The Startup Park team will contact you with a secure payment link for
+            {{ selectedPlan().name }} ({{ selectedPlan().currency }}{{ selectedPlan().price }}
+            per {{ selectedPlan().billingPeriod }}).
+          </p>
+          <p class="mt-6 text-sm text-sp-neutral/70">
+            Questions? Email
+            <a class="font-semibold text-sp-primary underline underline-offset-4" [href]="'mailto:' + payment.supportEmail">
+              {{ payment.supportEmail }}
+            </a>
+          </p>
+        </div>
+      }
+
+      <!-- ---------- OUTCOME: failed ---------- -->
+      @if (outcome() === 'failed') {
+        <div class="border border-red-300 bg-red-50 p-8">
+          <h2 class="text-2xl font-semibold tracking-tight text-red-900">
+            We could not submit your application
+          </h2>
+          <p class="mt-4 text-sm leading-6 text-red-900">
+            Nothing was stored and no payment has been taken.
+            @if (errorDetail()) {
+              <span class="block mt-2 text-red-800/80">{{ errorDetail() }}</span>
+            }
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              (click)="retry()"
+              class="inline-flex items-center justify-center bg-sp-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+              Try again
+            </button>
+            <a [href]="mailtoFallback" class="text-sm font-semibold text-sp-primary underline-offset-4 hover:underline">
+              Email my application instead
+            </a>
+          </div>
+        </div>
+      }
+
+      @if (outcome() === 'none') {
+        <form [formGroup]="form" (ngSubmit)="proceedToPayment()" class="mt-10">
+          <!-- ---------- STEP 1: choose plan ---------- -->
+          @if (step() === 1) {
+            <fieldset>
+              <legend class="text-2xl font-semibold tracking-tight text-sp-deep">
+                Choose your membership
+              </legend>
+              <p class="mt-2 text-sm text-sp-neutral/60">
+                Every plan is a recurring monthly membership. You can change this at any point
+                before payment.
+              </p>
+
+              <div class="mt-8 space-y-4">
+                @for (plan of plans; track plan.id) {
+                  <button
+                    type="button"
+                    (click)="selectPlan(plan)"
+                    [attr.aria-pressed]="selectedPlan().id === plan.id"
+                    class="block w-full border p-6 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="
+                      selectedPlan().id === plan.id
+                        ? 'border-sp-primary bg-sp-light/50'
+                        : 'border-sp-primary/15 hover:border-sp-primary/40'
+                    ">
+                    <span class="flex flex-wrap items-baseline justify-between gap-2">
+                      <span class="text-lg font-semibold text-sp-deep">{{ plan.name }}</span>
+                      <span class="text-lg font-semibold text-sp-deep">
+                        {{ plan.currency }}{{ plan.price }}
+                        <span class="text-sm font-normal text-sp-neutral/60">
+                          / {{ plan.billingPeriod }}
+                        </span>
+                      </span>
+                    </span>
+                    <span class="mt-1 block text-sm text-sp-neutral/60">{{ plan.positioning }}</span>
+                    <span class="mt-3 block text-sm leading-6 text-sp-neutral/75">
+                      {{ plan.description }}
+                    </span>
+                  </button>
+                }
+              </div>
+
+              <p class="mt-6 text-xs leading-5 text-sp-neutral/60">{{ footnote }}</p>
+            </fieldset>
+          }
+
+          <!-- ---------- STEP 2: founder details ---------- -->
+          @if (step() === 2) {
+            <fieldset>
+              <legend class="text-2xl font-semibold tracking-tight text-sp-deep">
+                Your details
+              </legend>
+
+              <div class="mt-8 space-y-6">
+                <div>
+                  <label for="fullName" class="block text-sm font-semibold text-sp-deep">
+                    Full name <span class="text-sp-primary">*</span>
+                  </label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    formControlName="fullName"
+                    autocomplete="name"
+                    [attr.aria-invalid]="invalid('fullName')"
+                    class="mt-2 w-full border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('fullName') ? 'border-red-500' : 'border-sp-primary/20'" />
+                  @if (invalid('fullName')) {
+                    <p class="mt-1.5 text-xs text-red-600">
+                      Please enter your full name (at least 3 characters).
+                    </p>
+                  }
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-sp-deep">
+                    Email <span class="text-sp-primary">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    formControlName="email"
+                    autocomplete="email"
+                    [attr.aria-invalid]="invalid('email')"
+                    class="mt-2 w-full border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('email') ? 'border-red-500' : 'border-sp-primary/20'" />
+                  @if (invalid('email')) {
+                    <p class="mt-1.5 text-xs text-red-600">Please enter a valid email address.</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="mobile" class="block text-sm font-semibold text-sp-deep">
+                    Mobile <span class="text-sp-primary">*</span>
+                  </label>
+                  <input
+                    id="mobile"
+                    type="tel"
+                    inputmode="numeric"
+                    formControlName="mobile"
+                    autocomplete="tel-national"
+                    [attr.aria-invalid]="invalid('mobile')"
+                    class="mt-2 w-full border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('mobile') ? 'border-red-500' : 'border-sp-primary/20'" />
+                  @if (invalid('mobile')) {
+                    <p class="mt-1.5 text-xs text-red-600">
+                      Please enter a valid 10-digit mobile number.
+                    </p>
+                  }
+                </div>
+
+                <div>
+                  <label for="startupName" class="block text-sm font-semibold text-sp-deep">
+                    Startup / Company <span class="text-sp-primary">*</span>
+                  </label>
+                  <input
+                    id="startupName"
+                    type="text"
+                    formControlName="startupName"
+                    autocomplete="organization"
+                    [attr.aria-invalid]="invalid('startupName')"
+                    class="mt-2 w-full border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('startupName') ? 'border-red-500' : 'border-sp-primary/20'" />
+                  @if (invalid('startupName')) {
+                    <p class="mt-1.5 text-xs text-red-600">Please enter your startup or company name.</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="industry" class="block text-sm font-semibold text-sp-deep">
+                    Industry <span class="text-sp-primary">*</span>
+                  </label>
+                  <select
+                    id="industry"
+                    formControlName="industry"
+                    [attr.aria-invalid]="invalid('industry')"
+                    class="mt-2 w-full border bg-white px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('industry') ? 'border-red-500' : 'border-sp-primary/20'">
+                    <option value="">Select an industry</option>
+                    @for (industry of industries; track industry) {
+                      <option [value]="industry">{{ industry }}</option>
+                    }
+                  </select>
+                  @if (invalid('industry')) {
+                    <p class="mt-1.5 text-xs text-red-600">Please select an industry.</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="fundingStage" class="block text-sm font-semibold text-sp-deep">
+                    Funding stage <span class="text-sp-primary">*</span>
+                  </label>
+                  <select
+                    id="fundingStage"
+                    formControlName="fundingStage"
+                    [attr.aria-invalid]="invalid('fundingStage')"
+                    class="mt-2 w-full border bg-white px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"
+                    [class]="invalid('fundingStage') ? 'border-red-500' : 'border-sp-primary/20'">
+                    <option value="">Select a funding stage</option>
+                    @for (stage of fundingStages; track stage) {
+                      <option [value]="stage">{{ stage }}</option>
+                    }
+                  </select>
+                  @if (invalid('fundingStage')) {
+                    <p class="mt-1.5 text-xs text-red-600">Please select a funding stage.</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-semibold text-sp-deep">
+                    Anything else? <span class="font-normal text-sp-neutral/50">(optional)</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    rows="4"
+                    formControlName="message"
+                    class="mt-2 w-full border border-sp-primary/20 px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary"></textarea>
+                </div>
+              </div>
+            </fieldset>
+          }
+
+          <!-- ---------- STEP 3: review ---------- -->
+          @if (step() === 3) {
+            <fieldset>
+              <legend class="text-2xl font-semibold tracking-tight text-sp-deep">
+                Review your application
+              </legend>
+
+              <dl class="mt-8 divide-y divide-sp-primary/15 border-y border-sp-primary/15 text-sm">
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Plan</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ selectedPlan().name }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Price</dt>
+                  <dd class="text-right font-medium text-sp-deep">
+                    {{ selectedPlan().currency }}{{ selectedPlan().price }} per
+                    {{ selectedPlan().billingPeriod }}
+                  </dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Full name</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.fullName }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Email</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.email }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Mobile</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.mobile }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Startup / Company</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.startupName }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Industry</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.industry }}</dd>
+                </div>
+                <div class="flex justify-between gap-6 py-3">
+                  <dt class="text-sp-neutral/60">Funding stage</dt>
+                  <dd class="text-right font-medium text-sp-deep">{{ form.value.fundingStage }}</dd>
+                </div>
+                @if (form.value.message) {
+                  <div class="flex justify-between gap-6 py-3">
+                    <dt class="text-sp-neutral/60">Message</dt>
+                    <dd class="text-right font-medium text-sp-deep">{{ form.value.message }}</dd>
+                  </div>
+                }
+              </dl>
+
+              <label class="mt-8 flex items-start gap-3 text-sm leading-6 text-sp-neutral/80">
+                <input
+                  type="checkbox"
+                  formControlName="termsAccepted"
+                  class="mt-1 h-4 w-4 shrink-0 accent-sp-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-primary" />
+                <span>
+                  I accept the Founder Card membership terms. Usage allowances, booking limits and
+                  membership conditions will be confirmed by Startup Park before launch.
+                  <span class="text-sp-primary">*</span>
+                </span>
+              </label>
+              @if (invalid('termsAccepted')) {
+                <p class="mt-1.5 text-xs text-red-600">Please accept the terms to continue.</p>
+              }
+
+              <!-- Payment notice — honest about the current state -->
+              <div class="mt-8 border border-sp-primary/20 bg-sp-light/40 p-6">
+                <h3 class="text-sm font-semibold text-sp-deep">Before you continue</h3>
+                <p class="mt-2 text-sm leading-6 text-sp-neutral/75">
+                  @if (payment.enabled) {
+                    You'll be taken to our secure payment provider to set up your monthly
+                    membership for {{ selectedPlan().currency }}{{ selectedPlan().price }}.
+                  } @else {
+                    Online payment isn't enabled on this site yet, so
+                    <strong>no payment will be taken now</strong>. The Startup Park team will
+                    send you a secure payment link for
+                    {{ selectedPlan().currency }}{{ selectedPlan().price }} per
+                    {{ selectedPlan().billingPeriod }}.
+                  }
+                </p>
+              </div>
+            </fieldset>
+          }
+
+          @if (formError()) {
+            <p role="alert" class="mt-6 border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+              {{ formError() }}
+            </p>
+          }
+
+          <!-- Step navigation -->
+          <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-sp-primary/15 pt-8">
+            @if (step() > 1) {
+              <button
+                type="button"
+                (click)="back()"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-sp-primary transition hover:text-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+                <span aria-hidden="true">←</span> Back
+              </button>
+            }
+
+            @if (step() < 3) {
+              <button
+                type="button"
+                (click)="next()"
+                class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+                Continue
+              </button>
+            } @else {
+              <button
+                type="submit"
+                [disabled]="isSubmitting()"
+                class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary disabled:opacity-60">
+                {{ isSubmitting() ? 'Submitting…' : 'PROCEED TO PAYMENT' }}
+              </button>
+            }
+
+            <a
+              routerLink="/founder-card"
+              class="text-sm font-medium text-sp-neutral/60 transition hover:text-sp-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-primary">
+              Back to Founder Card
+            </a>
+          </div>
+        </form>
+      }
+    </div>
+  </section>
+</main>

@@ -3,14 +3,16 @@
   <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
     <div class="mx-auto max-w-4xl">
       <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">About Startup Park</p>
-      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">{{ tagline }}</h1>
+      <h1 class="page-title page-title-sm mt-5 max-w-3xl">{{ tagline }}</h1>
+      <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">{{ taglineSupporting }}</p>
     </div>
   </section>
 
   <!-- Our Story -->
   <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="story-heading">
     <div class="mx-auto max-w-3xl">
-      <h2 id="story-heading" class="font-display text-3xl tracking-tight text-sp-deep">Our Story</h2>
+      <h2 id="story-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">Our Story</h2>
+      <p class="mt-6 text-xl font-semibold leading-8 text-sp-deep">{{ storyOpening }}</p>
       <div class="mt-6 space-y-5 text-base leading-7 text-sp-neutral/80">
         @for (paragraph of storyParagraphs; track paragraph) {
           <p>{{ paragraph }}</p>
@@ -23,7 +25,7 @@
   <!-- Vision / Mission / Purpose -->
   <section class="bg-sp-light px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="vmp-heading">
     <div class="mx-auto max-w-5xl">
-      <h2 id="vmp-heading" class="font-display text-3xl tracking-tight text-sp-deep">Vision, Mission &amp; Purpose</h2>
+      <h2 id="vmp-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">Vision, Mission &amp; Purpose</h2>
       <div class="mt-10 grid gap-8 lg:grid-cols-3">
         <div>
           <p class="text-[0.65rem] font-semibold tracking-[0.2em] text-sp-primary uppercase">Vision</p>
@@ -44,7 +46,7 @@
   <!-- Why Startup Park -->
   <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="why-heading">
     <div class="mx-auto max-w-3xl">
-      <h2 id="why-heading" class="font-display text-3xl tracking-tight text-sp-deep">Why Startup Park</h2>
+      <h2 id="why-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">Why Startup Park</h2>
       <ul class="mt-6 space-y-4">
         @for (reason of whyStartupPark; track reason) {
           <li class="border-l-2 border-sp-primary pl-5 text-base leading-7 text-sp-neutral/80">{{ reason }}</li>
@@ -56,7 +58,7 @@
   <!-- Leadership -->
   <section class="bg-sp-light px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="leadership-heading">
     <div class="mx-auto max-w-4xl">
-      <h2 id="leadership-heading" class="font-display text-3xl tracking-tight text-sp-deep">Leadership</h2>
+      <h2 id="leadership-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">Leadership</h2>
       <div class="mt-10 space-y-12">
         @for (leader of leaders; track leader.id) {
           <article class="border-t border-sp-primary/15 pt-8">
@@ -91,7 +93,7 @@
   <!-- Expansion ambition -->
   <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="expansion-heading">
     <div class="mx-auto max-w-3xl">
-      <h2 id="expansion-heading" class="font-display text-3xl tracking-tight text-sp-deep">
+      <h2 id="expansion-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">
         Startup Park's Broader Ambition
       </h2>
       <p class="mt-6 text-base leading-7 text-sp-neutral/80">{{ expansionAmbition }}</p>
@@ -107,7 +109,7 @@
   <!-- CTA -->
   <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
     <div class="mx-auto max-w-xl">
-      <h2 class="font-display text-3xl tracking-tight text-white">Want to be part of it?</h2>
+      <h2 class="font-semibold text-3xl tracking-tight text-white">Want to be part of it?</h2>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           routerLink="/contact"

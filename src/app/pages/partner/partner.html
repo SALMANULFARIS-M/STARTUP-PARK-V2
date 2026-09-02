@@ -2,8 +2,8 @@
   <section class="bg-sp-deep px-6 pt-32 pb-16 text-white lg:px-8 lg:pt-40 lg:pb-20">
     <div class="mx-auto max-w-3xl">
       <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">Partner With Us</p>
-      <h1 class="font-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">
-        Build the next Startup Park with us.
+      <h1 class="page-title page-title-lg mt-5 max-w-2xl">
+        Help build what's next.
       </h1>
       <p class="mt-6 max-w-xl text-base leading-7 text-sp-light/80">
         For property owners, business centre and mall owners, governments, state agencies, landowners,
@@ -16,7 +16,7 @@
   <!-- Why partner -->
   <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="why-partner-heading">
     <div class="mx-auto max-w-3xl">
-      <h2 id="why-partner-heading" class="font-display text-3xl tracking-tight text-sp-deep">
+      <h2 id="why-partner-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">
         Why partner with Startup Park
       </h2>
       <ul class="mt-6 space-y-4">
@@ -34,13 +34,13 @@
   <!-- Expansion models -->
   <section class="bg-sp-light px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="models-heading">
     <div class="mx-auto max-w-5xl">
-      <h2 id="models-heading" class="font-display text-3xl tracking-tight text-sp-deep">The Six Expansion Models</h2>
+      <h2 id="models-heading" class="font-semibold text-3xl tracking-tight text-sp-deep">The Six Expansion Models</h2>
       <p class="mt-2 text-sm text-sp-neutral/60">Each model is selected based on what the partner brings to the table.</p>
       <div class="mt-10 space-y-8">
         @for (model of models; track model.id) {
           <article class="border border-sp-primary/12 bg-white p-8">
             <div class="flex items-baseline gap-4">
-              <span class="font-display text-2xl text-sp-primary/70">{{ model.number }}</span>
+              <span class="font-semibold text-2xl text-sp-primary/70">{{ model.number }}</span>
               <h3 class="text-xl font-semibold text-sp-deep">{{ model.title }}</h3>
             </div>
             <dl class="mt-5 space-y-4 text-sm leading-6 text-sp-neutral/80">
@@ -66,7 +66,7 @@
   <!-- Minimum requirement -->
   <section class="px-6 py-16 lg:px-8 lg:py-20" aria-labelledby="minimum-heading">
     <div class="mx-auto max-w-3xl">
-      <h2 id="minimum-heading" class="font-display text-2xl tracking-tight text-sp-deep">Minimum Requirement</h2>
+      <h2 id="minimum-heading" class="font-semibold text-2xl tracking-tight text-sp-deep">Minimum Requirement</h2>
       <p class="mt-4 text-base leading-7 text-sp-neutral/80">{{ minimumRequirement.text }}</p>
       <p class="mt-4 rounded-md bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
         {{ minimumRequirement.verificationNote }}
@@ -78,7 +78,7 @@
   @if (trustTestimonials.length) {
     <section class="bg-sp-deep px-6 py-16 text-white lg:px-8 lg:py-20" aria-labelledby="trust-heading">
       <div class="mx-auto max-w-5xl">
-        <h2 id="trust-heading" class="font-display text-2xl tracking-tight">In their words</h2>
+        <h2 id="trust-heading" class="font-semibold text-2xl tracking-tight">In their words</h2>
         <div class="mt-8 grid gap-6 lg:grid-cols-3">
           @for (testimonial of trustTestimonials; track testimonial.id) {
             <blockquote class="border border-white/15 p-6 text-sm leading-6 text-sp-light/85">
@@ -96,7 +96,7 @@
   <!-- CTA -->
   <section class="bg-sp-primary px-6 py-16 text-center lg:px-8 lg:py-20">
     <div class="mx-auto max-w-xl">
-      <h2 class="font-display text-3xl tracking-tight text-white">Let's talk about your city.</h2>
+      <h2 class="font-semibold text-3xl tracking-tight text-white">Let's talk about your city.</h2>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
         <a
           routerLink="/contact"
