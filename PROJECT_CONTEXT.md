@@ -247,22 +247,28 @@ Support clear paths for:
 Reflects the actual state of `src/app/pages/` in the repo — verify before trusting this list; it previously drifted from reality.
 
 - [x] Project setup
-- [x] Header (exists; nav data is stale — points to /coworking, /services, which don't match the target route list above)
-- [ ] Final design system
-- [ ] Hero
-- [ ] Homepage journey
-- [ ] Impact
-- [ ] Events
-- [x] Footer
+- [x] Header (final IA: Home · About · Ecosystem · Programs · Space · Updates · Contact, with Partner With Us as the separate right-hand CTA)
+- [x] Design system — typography (Instrument Sans headings / Manrope body-UI / Instrument Serif rare accent)
+- [x] Design system — colour (black + white + Startup Park blue — see §Design System — Colour)
+- [x] Hero (full-bleed cinematic drone video)
+- [x] Homepage journey
+- [x] Impact (figures still PENDING VERIFICATION — not sourced from the official PDF)
+- [x] Events (sample placeholder listings only — no real events confirmed)
+- [x] Footer (dark)
 - [x] About
 - [x] Ecosystem
-- [ ] Programs
-- [ ] Space
-- [ ] Gallery
+- [x] Programs
+- [x] Space
+- [x] Gallery (category structure only — real media pending)
 - [x] Contact
-- [ ] Partner (new)
+- [x] Partner
+- [x] Founder Card (`/founder-card` + `/founder-card/checkout`) — migrated from the previous Startup Park build; content is the management-approved proposal data. **No backend, no CRM and no payment gateway are connected**; the checkout ends on an honest "not submitted / no payment taken" state with an e-mail fallback.
 
-The header currently exists and should be preserved unless a deliberate design-system update is approved. Its nav data (not its visual design) will need to change to reach the target IA — see STARTUP_PARK_WEBSITE_BLUEPRINT.md Navigation section.
+Known follow-ups:
+
+- Footer still reads "© 2026 Startup Hub" — should be Startup Park (brand copy, left unchanged pending approval).
+- `FOUNDER_CARD_IMAGES` are Unsplash placeholders; drop final assets into `/public` and update that map.
+- Gallery is reachable by route but is no longer in the primary navigation.
 
 ## Content Source
 
@@ -343,21 +349,74 @@ Avoid:
 - Huge text blocks
 - Unnecessary effects
 
-## Brand Colors
+## Design System — Colour (FINALIZED)
 
-Primary: #2A8E9E
+Direction: PREMIUM + ADVANCED + EDITORIAL + TECHNOLOGY + REAL PLACE +
+FOUNDER ECOSYSTEM. Explicitly **not** a blue-themed corporate/SaaS site.
 
-Light: #E9F3F4
+Core visual language: **BLACK + WHITE + STARTUP PARK BLUE.**
 
-Deep: #180D39
+**Rule: blue is an accent/brand colour, NOT the dominant background.**
 
-Neutral: #1D1E20
+### Tokens
 
-Accent: #78D6E3
+Defined once in `src/styles.css` `@theme`; pages inherit them.
 
-Use these as the primary website palette.
+| Token | Value | Role |
+|---|---|---|
+| `sp-black` | #0B0D0F | Near black — primary dark surface |
+| `sp-surface` | #111418 | Dark surface — secondary dark, layering |
+| `sp-white` | #FFFFFF | Main reading surface |
+| `sp-soft` | #F5F7F8 | Soft white — quiet section breaks |
+| `sp-primary` | #2A8E9E | Startup Park Blue |
+| `sp-primary-dark` | #1F6B78 | Blue hover/pressed |
+| `sp-light` | #E9F3F4 | Light blue tint — sparing |
+| `sp-accent` | #78D6E3 | Light blue — small labels on dark only |
+| `sp-neutral` | #1D1E20 | Body text |
 
-Additional brochure colors may appear only as controlled accents where they improve storytelling. Do not turn the UI into a multicolor interface.
+`sp-deep` is a legacy alias resolving to #0B0D0F. It was #180D39
+(purple-navy), used for every hero and the body background — the main source
+of the previous blue-dominant feel. Prefer `sp-black` in new markup.
+
+### Where each surface is used
+
+- **Dark** — heroes where appropriate, major editorial statements,
+  high-impact statistics, selected ecosystem/technology sections, space and
+  visual storytelling, partner CTA, footer. **The footer must stay dark.**
+- **White** — main information, about, programs, events, detailed editorial,
+  founder/community content.
+- **Light blue** — sparingly: supporting sections, ecosystem relationship
+  sections, soft transitions.
+- **Blue** — CTA buttons, links, small labels, numbers/statistics, lines and
+  dividers, active states, small accents.
+
+### Section rhythm
+
+Must **not** be Blue → White → Blue → White. Vary it, chosen from each page's
+content. Current implemented rhythm:
+
+| Page | Rhythm |
+|---|---|
+| Home | Dark(video) → White → LightBlue → White → Dark → White → Dark(stats) → White → Soft → Dark |
+| About | Dark → White → LightBlue → White → Soft → White → Dark |
+| Partner | Dark → White → LightBlue → White → Dark → Surface |
+| Founder Card | Dark → White → Soft → White → Dark → White → LightBlue → White → Dark |
+| Ecosystem / Programs / Space / Events | Dark → White → Dark |
+
+### Do not
+
+Rainbow/multicolour UI · additional accent colours · blue gradients · glow
+effects · excessive glassmorphism · excessive rounded cards · decorative
+gradients for a "futuristic" look · generic SaaS/startup template styling.
+
+The premium feel must come from black/white contrast, restrained brand blue,
+typography, whitespace, editorial hierarchy, real Startup Park
+photography/video, subtle motion, consistent spacing and composition.
+
+### Gold (#C9A968)
+
+Pre-existing, retained in exactly one place: the mobile index numerals in the
+header. It is not a core brand colour and must not spread.
 
 ## Motion Direction
 

@@ -520,13 +520,34 @@ huge text walls
 
 ## 21. Brand Colors
 
-Primary: #2A8E9E
-Light: #E9F3F4
-Deep: #180D39
-Neutral: #1D1E20
-Accent: #78D6E3
+Core visual language: BLACK + WHITE + STARTUP PARK BLUE.
 
-The brochure has brighter yellow/coral/pink/green accents. These may inspire small accents but must not turn the website into a multicolor UI.
+Blue is an accent/brand colour, NOT the dominant background.
+
+Near Black: #0B0D0F      (`sp-black`   — primary dark surface)
+Dark Surface: #111418    (`sp-surface` — secondary dark, layering)
+White: #FFFFFF           (`sp-white`   — main reading surface)
+Soft White: #F5F7F8      (`sp-soft`    — quiet section breaks)
+Startup Park Blue: #2A8E9E (`sp-primary` — CTAs, links, labels, stats, dividers)
+Light Blue Tint: #E9F3F4 (`sp-light`   — sparing, supporting sections)
+Light Blue: #78D6E3      (`sp-accent`  — small labels on dark only)
+Neutral: #1D1E20         (`sp-neutral` — body text)
+
+`sp-deep` is a legacy alias resolving to #0B0D0F. It was #180D39, a
+purple-navy used for every hero and the body background — the main source of
+the previous blue-dominant feel.
+
+Dark carries heroes, editorial statements, high-impact statistics, visual
+storytelling, the partner CTA and the footer. White carries the main
+information and editorial content. Light blue is used sparingly for
+supporting and ecosystem-relationship sections.
+
+Section rhythm must not be Blue → White → Blue → White — vary it per page.
+See PROJECT_CONTEXT.md §Design System — Colour for the implemented rhythm.
+
+The brochure has brighter yellow/coral/pink/green accents. These must not
+enter the UI — no additional accent colours, no blue gradients, no glow
+effects, no decorative gradients.
 
 ## 22. Texture
 

@@ -218,19 +218,44 @@ Every section must have a clear purpose.
 
 ## Brand Colors
 
-Primary: #2A8E9E
+The core visual language is BLACK + WHITE + STARTUP PARK BLUE.
 
-Light: #E9F3F4
+Black and white carry the site. Blue is an accent and brand colour — it is
+NOT the dominant background.
 
-Deep: #180D39
+Tokens (defined once in `src/styles.css` `@theme`):
 
-Neutral: #1D1E20
+| Token | Value | Role |
+|---|---|---|
+| `sp-black` | #0B0D0F | Near black — primary dark surface |
+| `sp-surface` | #111418 | Dark surface — secondary dark, layering |
+| `sp-white` | #FFFFFF | Main reading surface |
+| `sp-soft` | #F5F7F8 | Soft white — quiet section breaks |
+| `sp-primary` | #2A8E9E | Startup Park Blue — CTAs, links, labels, stats, dividers |
+| `sp-primary-dark` | #1F6B78 | Blue hover/pressed |
+| `sp-light` | #E9F3F4 | Light blue tint — sparing, supporting sections only |
+| `sp-accent` | #78D6E3 | Light blue — small labels/eyebrows on dark only |
+| `sp-neutral` | #1D1E20 | Body text |
 
-Accent: #78D6E3
+`sp-deep` is a legacy alias that now resolves to #0B0D0F. It was #180D39
+(purple-navy) — the main source of the old blue-dominant feel. Prefer
+`sp-black` in new markup.
 
-Use these consistently.
+Use dark for: heroes where appropriate, major editorial statements,
+high-impact statistics, selected ecosystem/technology sections, space and
+visual storytelling, partner CTA, and the footer (the footer must stay dark).
 
-Do not introduce arbitrary colors without a clear design reason.
+Use white for: main information, about, programs, events, detailed editorial
+and founder/community content.
+
+Use light blue sparingly for: supporting sections, ecosystem relationship
+sections and soft transitions.
+
+Section rhythm must NOT be Blue → White → Blue → White. Vary it, and choose
+the sequence from the content of each page.
+
+Do not introduce arbitrary colors without a clear design reason. Do not add
+further accent colors, blue gradients, glow effects or decorative gradients.
 
 ## Animation
 
@@ -435,20 +460,22 @@ Do not continuously rewrite it for small CSS changes.
 Reflects the actual state of `src/app/pages/` — verify against the repo before trusting this list.
 
 - [x] Project setup
-- [x] Header (nav data is stale — points to /coworking, /services; needs update to target IA)
-- [ ] Final design system
-- [ ] Hero
-- [ ] Homepage journey
-- [ ] Impact
-- [ ] Events
-- [x] Footer
+- [x] Header (final IA: Home · About · Ecosystem · Programs · Space · Updates · Contact, with Partner With Us as the separate CTA)
+- [x] Design system — typography (Instrument Sans / Manrope / Instrument Serif)
+- [x] Design system — colour (black + white + Startup Park blue; see Brand Colors)
+- [x] Hero (full-bleed cinematic drone video)
+- [x] Homepage journey
+- [x] Impact (figures still pending verification)
+- [x] Events (sample placeholder listings only — not real events)
+- [x] Footer (dark; note: still reads "Startup Hub", needs brand correction)
 - [x] About
 - [x] Ecosystem
-- [ ] Programs
-- [ ] Space
-- [ ] Gallery
+- [x] Programs
+- [x] Space
+- [x] Gallery (category structure only — real media pending)
 - [x] Contact
-- [ ] Partner (new — see /partner architecture in PROJECT_CONTEXT.md)
+- [x] Partner
+- [x] Founder Card (`/founder-card` + `/founder-card/checkout`, migrated from the previous build; no backend/payment connected)
 
 ## Most Important Rule
 

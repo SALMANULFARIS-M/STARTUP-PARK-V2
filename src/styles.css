@@ -1,12 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
+  /* ------------------------------------------------------------------
+     CORE VISUAL LANGUAGE — BLACK + WHITE + STARTUP PARK BLUE
+     Black and white carry the site. Blue is an accent and brand colour,
+     never the dominant background. See PROJECT_CONTEXT.md §Design System.
+     ------------------------------------------------------------------ */
+
+  /* Dark surfaces — heroes, editorial statements, statistics, footer. */
+  --color-sp-black: #0b0d0f;
+  --color-sp-surface: #111418;
+
+  /* Light surfaces — the default reading environment. */
+  --color-sp-white: #ffffff;
+  --color-sp-soft: #f5f7f8;
+
+  /* Brand blue — CTAs, links, labels, numbers, dividers, active states. */
   --color-sp-primary: #2a8e9e;
   --color-sp-primary-dark: #1f6b78;
+
+  /* Light blue tint — sparing, supporting sections and soft transitions. */
   --color-sp-light: #e9f3f4;
-  --color-sp-deep: #180d39;
-  --color-sp-neutral: #1d1e20;
+
+  /* Light blue — small labels/eyebrows on dark surfaces only. */
   --color-sp-accent: #78d6e3;
+
+  /* Body text. */
+  --color-sp-neutral: #1d1e20;
+
+  /* Alias: `sp-deep` now resolves to near black. It was #180D39, a
+     purple-navy used for every hero and the body background — the main
+     source of the old blue-dominant feel. Kept as an alias so existing
+     `bg-sp-deep` usages inherit the corrected system automatically. */
+  --color-sp-deep: #0b0d0f;
   /* Headings — Instrument Sans. Confidence comes from scale and spacing,
      not weight: use 500/600, never 700+. */
   --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;

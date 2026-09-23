@@ -243,33 +243,33 @@
 
     <!-- 7. Impact -->
     <section
-      class="bg-sp-light px-6 py-20 text-sp-neutral lg:px-8 lg:py-28"
+      class="bg-sp-black px-6 py-20 text-white lg:px-8 lg:py-28"
       aria-labelledby="impact-heading">
       <div class="mx-auto max-w-7xl">
         <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
           <div>
-            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">
+            <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">
               Impact &amp; Vision
             </p>
             <h2
               id="impact-heading"
-              class="font-semibold mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl lg:text-5xl">
+              class="font-semibold mt-4 text-3xl leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               Building toward measurable impact.
             </h2>
           </div>
-          <p class="max-w-md text-base leading-7 text-sp-neutral/70">
+          <p class="max-w-md text-base leading-7 text-sp-light/70">
             From first desk to first round — Startup Park is designed to compound founder progress
             across space, programs and community.
           </p>
         </div>
 
-        <dl class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-sp-primary/15 bg-sp-primary/10 sm:grid-cols-3">
+        <dl class="mt-14 grid gap-px overflow-hidden border border-white/12 bg-white/12 sm:grid-cols-3">
           @for (metric of impactMetrics; track metric.id) {
-            <div class="bg-sp-light px-8 py-10">
-              <dt class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-primary uppercase">
+            <div class="bg-sp-black px-8 py-10">
+              <dt class="text-[0.65rem] font-semibold tracking-[0.18em] text-sp-accent uppercase">
                 {{ metric.label }}
               </dt>
-              <dd class="font-display mt-3 text-4xl font-semibold tracking-tight text-sp-deep sm:text-5xl">
+              <dd class="font-display mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
                 {{ metric.value }}
               </dd>
             </div>
@@ -284,17 +284,17 @@
 
     <!-- 8. Trust -->
     @if (trustTestimonials.length) {
-      <section class="bg-sp-deep px-6 py-20 text-white lg:px-8 lg:py-28" aria-labelledby="trust-heading">
+      <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="trust-heading">
         <div class="mx-auto max-w-7xl">
-          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-accent uppercase">In their words</p>
-          <h2 id="trust-heading" class="font-semibold mt-4 max-w-2xl text-3xl leading-tight tracking-tight sm:text-4xl">
+          <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">In their words</p>
+          <h2 id="trust-heading" class="font-semibold mt-4 max-w-2xl text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
             Selected voices from the ecosystem.
           </h2>
           <div class="mt-10 grid gap-6 lg:grid-cols-3">
             @for (testimonial of trustTestimonials; track testimonial.id) {
-              <blockquote class="border border-white/15 p-6 text-sm leading-6 text-sp-light/85">
+              <blockquote class="border border-sp-primary/15 p-6 text-sm leading-6 text-sp-neutral/80">
                 &ldquo;{{ testimonial.quote }}&rdquo;
-                <footer class="mt-3 text-xs font-semibold tracking-wide text-sp-accent uppercase">
+                <footer class="mt-3 text-xs font-semibold tracking-wide text-sp-primary uppercase">
                   {{ testimonial.name }}@if (testimonial.role) {, {{ testimonial.role }}}
                 </footer>
               </blockquote>
@@ -305,7 +305,7 @@
     }
 
     <!-- 9. Partner invitation -->
-    <section class="bg-white px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="partner-heading">
+    <section class="bg-sp-soft px-6 py-20 lg:px-8 lg:py-28" aria-labelledby="partner-heading">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-primary uppercase">Partner With Us</p>
         <h2 id="partner-heading" class="font-semibold mt-4 text-3xl leading-tight tracking-tight text-sp-deep sm:text-4xl">
@@ -322,7 +322,7 @@
     </section>
 
     <!-- 10. Closing CTA -->
-    <section class="bg-sp-primary px-6 py-20 text-center lg:px-8 lg:py-28">
+    <section class="bg-sp-black px-6 py-20 text-center lg:px-8 lg:py-28">
       <div class="mx-auto max-w-2xl">
         <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-sp-light/80 uppercase">
           Ready when you are
@@ -337,7 +337,7 @@
         <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             routerLink="/contact"
-            class="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-sp-primary transition hover:bg-sp-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-deep">
+            class="inline-flex items-center justify-center bg-sp-primary px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-sp-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sp-accent">
             Start a conversation
           </a>
           <a
